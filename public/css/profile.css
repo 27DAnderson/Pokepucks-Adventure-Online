@@ -1,3 +1,18 @@
+:root {
+  color-scheme: light;
+  --paper: #fffaf0;
+  --paper-deep: #f5ead5;
+  --ink: #292b3c;
+  --muted: #737487;
+  --red: #e5504f;
+  --red-dark: #c83e43;
+  --yellow: #ffd45e;
+  --blue: #70c4d2;
+  --line: #e9dfcf;
+  --danger: #b91c1c;
+  --card: #fffefa;
+  --shadow: 0 18px 48px rgb(68 46 37 / 10%);
+}
 .name-banner {
     background: linear-gradient(90deg, var(--banner-color-start, #808080), var(--banner-color-end, #808080));
     color: white;
@@ -47,10 +62,9 @@
 .slammer-card {
     min-width: 0;
     padding: 12px;
-    border: 1px solid #ded7cb;
     border-radius: 10px;
-    color: #292b3c;
-    background: #fffefa;
+    color: white;
+    background: var(--red);
     box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
 }
 .slammer-name {
