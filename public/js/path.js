@@ -12,3 +12,4 @@ const locations = [
     coordinates: { x: 200, y: 300 },
   },
 ];
+//add event listeners to the map markers
