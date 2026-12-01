@@ -1,3 +1,6 @@
+import { titles } from '../titles.js';
+import { banners } from '../banners.js';
+
 export function createAccountController(container) {
   const { userService, localAuth, config } = container;
 
@@ -7,6 +10,9 @@ export function createAccountController(container) {
         const identities = await userService.listIdentities(req.session.userId);
         res.render('auth/link', {
           title: 'Account',
+          pageStylesheet: '/css/profile.css',
+          titles,
+          banners,
           identities,
           features: config.features,
           error: req.query.error || null,

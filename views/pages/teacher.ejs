@@ -1,0 +1,10 @@
+<h1>Teacher Panel</h1>
+<p>teacher do teacher stuff here</p>
+<div class="teacher-panel-stuff" id="teacher-panel-map">
+    <img src="img/images.jpg" id="map-img" class="map-img">
+</div>
+<div class="teacher-panel-stuff" id="teacher-panel-list">player list</div>
+<% if (socketEnabled) { %>
+  <script nonce="<%= cspNonce %>" src="/socket.io/socket.io.js"></script>
+  <script nonce="<%= cspNonce %>" src="/js/teacher-socket.js"></script>
+<% } %>

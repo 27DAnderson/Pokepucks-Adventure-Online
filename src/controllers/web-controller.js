@@ -12,5 +12,11 @@ export function createWebController(container) {
         socketEnabled: container.config.features.socketIo,
       });
     },
+    teacher(req, res) {
+      res.render('pages/teacher', {
+        title: 'Teacher',
+        socketEnabled: container.config.features.socketIo,
+      });
+    }
   };
 }

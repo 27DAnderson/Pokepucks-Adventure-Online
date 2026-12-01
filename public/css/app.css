@@ -212,6 +212,27 @@ body:has(.adventure-home) .page {
   padding: 3px;
   border-top: 2px solid #000000;
 }
+#teacher-panel-map, #teacher-panel-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  background-color: #ffffff;
+  display: flex;
+  width: 100vh;
+  min-width: 0;
+  height: 75vh;
+  border: 3px solid #000000;
+  margin: 3px;
+}
+.page:has(> #teacher-panel-map) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+}
+.page:has(> #teacher-panel-map) > h1,
+.page:has(> #teacher-panel-map) > p {
+  grid-column: 1 / -1;
+}
 .hero-copy { position: relative; z-index: 1; max-width: 590px; }
 .eyebrow {
   display: flex;
@@ -325,6 +346,9 @@ body:has(.adventure-home) .page {
   .site-header nav { gap: 0.1rem; }
   .site-header nav > a, .site-header nav button { min-height: 36px; padding: 0.4rem 0.55rem; font-size: 0.8rem; }
   .page { width: min(100% - 1.25rem, 620px); margin: 1.5rem auto; }
+  .page:has(> #teacher-panel-map) { grid-template-columns: minmax(0, 1fr); }
+  .page:has(> #teacher-panel-map) #teacher-panel-map,
+  .page:has(> #teacher-panel-map) #teacher-panel-list { height: 45vh; }
   .adventure-hero { grid-template-columns: 1fr; gap: 0.5rem; padding: 2rem 1.5rem 1rem; }
   .hero-art { min-height: 240px; }
   .sunburst { width: 230px; }

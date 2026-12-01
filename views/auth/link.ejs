@@ -1,7 +1,38 @@
-<h1>Account</h1>
-<p>Signed in as <%= currentUser.display_name %> (<%= currentUser.primary_email || 'no email' %>)</p>
-
-<h2>Sign-in methods</h2>
+<div class="name-banner" data-banner="default">
+  <div class="name-cont">
+    <p class="name"><%= currentUser.display_name.toUpperCase() %></p>
+    <div class="dropdowns">
+      <select id="profile-title" name="profileTitle" class="title-select">
+        <% titles.filter((title) => title.unlocked).forEach((title) => { %>
+          <option value="<%= title.name %>"><%= title.name %></option>
+        <% }) %>
+      </select>
+      <span class="banner-select-wrap">
+        <select id="profile-banner" name="profileBanner" class="title-select banner-select" aria-label="Profile banner">
+          <% let firstUnlockedBannerSelected = false; %>
+          <% banners.filter((banner) => banner.unlocked).forEach((banner) => { %>
+            <option value="<%= banner.id %>" title="<%= banner.name %>" data-color-start="<%= banner.colors[0] %>" data-color-end="<%= banner.colors[1] %>" <%= !firstUnlockedBannerSelected ? 'selected' : '' %>><%= banner.name %></option>
+            <% firstUnlockedBannerSelected = true; %>
+          <% }) %>
+        </select>
+      </span>
+    </div>
+  </div>
+</div>
+<div class="profile-content">
+  <div class="slammers">
+    <div class="cont-head">
+      Slammers
+    </div>
+    <div class="slammer-vb"></div>
+  </div>
+  <div class="badges">
+    <div class="cont-head">
+      Badges
+    </div>
+    <div class="badge-grid"></div>
+  </div>
+</div>
 <ul>
   <% identities.forEach((identity) => { %>
     <li>
@@ -17,14 +48,6 @@
     </li>
   <% }) %>
 </ul>
-
-<% if (features.formbarAuth) { %>
-  <p><a href="/auth/formbar?link=1">Link Formbar</a></p>
-<% } %>
-<% if (features.entraAuth) { %>
-  <p><a href="/auth/entra?link=1">Link Microsoft</a></p>
-<% } %>
-
 <% if (features.localAuth) { %>
   <h2>Change password</h2>
   <form method="post" action="/account/password">
@@ -34,3 +57,4 @@
     <button type="submit">Update password</button>
   </form>
 <% } %>
+<script src="/js/profile.js" defer></script>

@@ -6,6 +6,7 @@ export function createWebRouter(container) {
   const router = Router();
   const controller = createWebController(container);
   router.get('/', controller.home);
+  router.get('/teacher', requireAuthentication(), controller.teacher);
   router.get('/example', requireAuthentication(), controller.example);
   return router;
 }
