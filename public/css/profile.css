@@ -33,9 +33,30 @@
     gap: 10px;
 }
 .slammer-vb, .badge-grid {
-    background-color: black;
     width: 100%;
     height: 100%;
+}
+.slammer-vb {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(700px, 1fr));
+    align-content: start;
+    gap: 12px;
+    overflow: auto;
+    border-radius: 8px;
+}
+.slammer-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ded7cb;
+    border-radius: 10px;
+    color: #292b3c;
+    background: #fffefa;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+.slammer-name {
+    font-weight: bold;
+    font-size: 1rem;
+    text-transform: capitalize;
 }
 .cont-head {
     color: white;

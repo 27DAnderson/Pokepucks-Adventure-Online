@@ -24,7 +24,13 @@
     <div class="cont-head">
       Slammers
     </div>
-    <div class="slammer-vb"></div>
+    <div class="slammer-vb">
+      <% slammers.forEach((slammer) => { %>
+        <article class="slammer-card">
+          <div class="slammer-name"><%= slammer.name.toUpperCase() %></div>
+        </article>
+      <% }) %>
+    </div>
   </div>
   <div class="badges">
     <div class="cont-head">
@@ -33,21 +39,6 @@
     <div class="badge-grid"></div>
   </div>
 </div>
-<ul>
-  <% identities.forEach((identity) => { %>
-    <li>
-      <%= identity.provider %> · <%= identity.subject %>
-      <form class="inline" method="post" action="/account/unlink">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
-        <input type="hidden" name="identityId" value="<%= identity.id %>" />
-        <% if (features.localAuth) { %>
-          <input name="currentPassword" type="password" placeholder="Current password to confirm" />
-        <% } %>
-        <button type="submit">Unlink</button>
-      </form>
-    </li>
-  <% }) %>
-</ul>
 <% if (features.localAuth) { %>
   <h2>Change password</h2>
   <form method="post" action="/account/password">
