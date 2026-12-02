@@ -1,0 +1,34 @@
+[
+    {
+        "name": "Boulder Badge",
+        "image": "/public/img/BoulderBadge.png"
+    },
+    {
+        "name": "Cascade Badge",
+        "image": "/public/img/CascadeBadge.png"
+    },
+    {
+        "name": "Thunder Badge",
+        "image": "/public/img/ThunderBadge.png"
+    },
+    {
+        "name": "Rainbow Badge",
+        "image": "/public/img/RainbowBadge.jpg"
+    },
+    {
+        "name": "Soul Badge",
+        "image": "/public/img/SoulBadge.png"
+    },
+    {
+        "name": "Marsh Badge",
+        "image": "/public/img/MarshBadge.jpg"
+    },
+    {
+        "name": "Volcano Badge",
+        "image": "/public/img/VolcanoBadge.jpg"
+    },
+    {
+        "name": "Earth Badge",
+        "image": "/public/img/EarthBadge.png"
+    }
+]
