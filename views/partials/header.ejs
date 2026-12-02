@@ -1,10 +1,9 @@
 <header class="site-header">
-  <a class="brand" href="/"><%= typeof appName !== 'undefined' ? appName : 'App' %></a>
+  <a class="brand" href="/">2304</a>
   <nav>
-    <a href="/">Home</a>
     <% if (typeof currentUser !== 'undefined' && currentUser) { %>
-      <a href="/example">Example</a>
-      <a href="/account">Account</a>
+      <a href="/account">Profile</a>
+      <a href="/teacher">Teacher</a>
       <form class="inline" method="post" action="/auth/logout">
         <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" />
         <button type="submit">Sign out</button>

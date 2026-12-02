@@ -13,7 +13,6 @@
   --card: #fffefa;
   --shadow: 0 18px 48px rgb(68 46 37 / 10%);
 }
-
 * { box-sizing: border-box; }
 html { min-width: 320px; background: var(--paper); }
 body {
@@ -25,13 +24,23 @@ body {
   background-image: radial-gradient(rgb(211 189 155 / 25%) 1px, transparent 1px);
   background-size: 20px 20px;
 }
+body:has(.adventure-home) {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  overflow: hidden;
+}
+body:has(.adventure-home) .site-header,
+body:has(.adventure-home) .site-footer {
+  flex: 0 0 auto;
+}
 a { color: var(--red-dark); text-underline-offset: 3px; }
 a:hover { color: #a52e38; }
 a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 3px solid #337c9b;
   outline-offset: 3px;
 }
-
 .site-header {
   position: relative;
   z-index: 1;
@@ -40,7 +49,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem max(1.5rem, calc((100vw - 1180px) / 2));
+  padding: 0.85rem max(1.5rem, calc((100vw - 2000px) / 2));
   border-bottom: 4px solid #bd3b42;
   background: var(--red);
   box-shadow: 0 4px 0 rgb(76 42 39 / 8%);
@@ -59,10 +68,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .brand::before {
   width: 30px;
   height: 30px;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background: linear-gradient(to bottom, #fff 0 44%, #493d43 44% 56%, var(--yellow) 56%);
-  box-shadow: inset 0 0 0 5px var(--red), 0 2px 0 rgb(91 34 39 / 20%);
+  flex: 0 0 auto;
+  background: var(--yellow);
+  filter: drop-shadow(0 2px 0 rgb(91 34 39 / 30%));
+  clip-path: polygon(50% 0%, 62% 35%, 98% 35%, 69% 57%, 80% 93%, 50% 71%, 20% 93%, 31% 57%, 2% 35%, 38% 35%);
   content: '';
 }
 .site-header nav { display: flex; align-items: center; gap: 0.5rem; }
@@ -91,6 +100,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   height: 100%;
   width: 100%;
 }
+body:has(.adventure-home) .page {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+}
 .site-footer {
   padding: 1.4rem 1rem;
   border-top: 1px solid var(--line);
@@ -98,7 +117,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   text-align: center;
   font-size: 0.85rem;
 }
-
 .button {
   display: inline-flex;
   min-height: 50px;
@@ -143,55 +161,78 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .provider-mark-ms { color: #475675; background: #e8f4f6; }
 .flash { padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .flash-error { border-color: #edbcbc; color: var(--danger); background: #fff3f1; }
-
 .adventure-home {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
   width: 100%;
-  height: 92vh;
+  min-height: 0;
   border-top: 2px solid #000000;
 }
-
 .center-box {
-  height: 690px;
   display: flex;
+  flex: 1 1 0;
   flex-direction: row;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
 }
-
 .side-panel {
-  width: 20%;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
   background-color: #ffffff;
   padding: 3px;
-  border-left: 2px solid #000000
+  border-left: 2px solid #000000;
 }
-
 .map {
-  width: 80%;
-  height: 100%;
+  flex: 0 0 1100px;
+  width: 1100px;
+  min-height: 0;
   background-color: #ffffff;
   position: relative;
 }
-
 .map-img, .map-overlay {
   height: 100%;
   width: 100%;
 }
-
 .map-overlay {
   position: absolute;
   top: 0px;
   left: 0px;
   z-index: 2;
-  opacity: 0.6;
+  opacity: 0;
 }
-
 .bottom-panel {
-  height: 175px;
+  flex: 0 0 clamp(120px, 22vh, 300px);
+  min-height: 0;
+  overflow: auto;
   background-color: #ffffff;
   padding: 3px;
-  border-top: 2px solid #000000
+  border-top: 2px solid #000000;
 }
-
+#teacher-panel-map, #teacher-panel-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  background-color: #ffffff;
+  display: flex;
+  width: 100vh;
+  min-width: 0;
+  height: 75vh;
+  border: 3px solid #000000;
+  margin: 3px;
+}
+.page:has(> #teacher-panel-map) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+}
+.page:has(> #teacher-panel-map) > h1,
+.page:has(> #teacher-panel-map) > p {
+  grid-column: 1 / -1;
+}
 .hero-copy { position: relative; z-index: 1; max-width: 590px; }
 .eyebrow {
   display: flex;
@@ -305,6 +346,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .site-header nav { gap: 0.1rem; }
   .site-header nav > a, .site-header nav button { min-height: 36px; padding: 0.4rem 0.55rem; font-size: 0.8rem; }
   .page { width: min(100% - 1.25rem, 620px); margin: 1.5rem auto; }
+  .page:has(> #teacher-panel-map) { grid-template-columns: minmax(0, 1fr); }
+  .page:has(> #teacher-panel-map) #teacher-panel-map,
+  .page:has(> #teacher-panel-map) #teacher-panel-list { height: 45vh; }
   .adventure-hero { grid-template-columns: 1fr; gap: 0.5rem; padding: 2rem 1.5rem 1rem; }
   .hero-art { min-height: 240px; }
   .sunburst { width: 230px; }
@@ -325,4 +369,19 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+div.pokemon {
+  width: 150px;
+  height: 150px;
+  background-color: #f0f0f0;
+  border: 2px solid #aaa;
+  margin: 10px;
+  display: inline-block;
+}
+
+div.pokemon .name {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 80%;
 }
