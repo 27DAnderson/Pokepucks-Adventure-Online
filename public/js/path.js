@@ -13,3 +13,11 @@ const locations = [
   },
 ];
 //add event listeners to the map markers
+const btn1 = document.getElementById("map-marker-1");
+const btn2 = document.getElementById("map-marker-2");
+btn1.addEventListener("click", () => {
+  console.log("Pallet Town clicked");
+});
+btn2.addEventListener("click", () => {
+  console.log("Route 1 clicked");
+});
