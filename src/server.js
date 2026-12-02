@@ -23,6 +23,11 @@ async function main() {
     return;
   }
 
+  console.log({
+    envValue: process.env.PROJECT_MANAGER,
+    configValue: config.project.projectManager,
+  });
+
   const logger = createLogger({
     level: config.log.level,
     appName: config.appName,
