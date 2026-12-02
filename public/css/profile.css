@@ -66,6 +66,27 @@
     color: white;
     background: var(--red);
     box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+    align-items: center;
+    height: 90px;
+}
+.slammer-card--locked {
+    background: gray;
+}
+.image-cont {
+    position: relative;
+}
+.pokemon-thumbnail {
+    width: auto;
+    height: 100px;
+    position: absolute;
+    left: -100px;
+    bottom: -60px;
+}
+.pokemon-thumbnail--locked {
+    filter: grayscale(1) brightness(0);
 }
 .slammer-name {
     font-weight: bold;
