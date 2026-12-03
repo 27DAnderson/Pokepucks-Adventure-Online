@@ -1,7 +1,8 @@
 <header class="site-header">
   <a class="brand" href="/">2304</a>
   <nav>
-    <% if (typeof currentUser !=='undefined' && currentUser) { %>
+    <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+      <a href="/">Map</a>
       <a href="/account">Profile</a>
       <% if (projectManager) { %>
         <a href="/teacher">Teacher Panel</a>
