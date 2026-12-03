@@ -186,17 +186,79 @@ body:has(.adventure-home) .page {
   padding: 3px;
   border-left: 2px solid #000000;
 }
-.map {
-  flex: 0 0 1100px;
-  width: 1100px;
-  min-height: 0;
-  background-color: #ffffff;
+.map-column {
   position: relative;
+  display: flex;
+  flex: 0 0 1100px;
+  flex-direction: column;
+  width: 1100px;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+}
+.map-toolbar {
+  position: absolute;
+  z-index: 3;
+  top: 0.7rem;
+  right: 0.7rem;
+}
+.map-zoom {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #dfd1bd;
+  border-radius: 9px;
+  color: var(--ink);
+  background: #fffefa;
+  box-shadow: 0 2px 0 rgb(68 46 37 / 8%);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.map-zoom:hover { border-color: var(--red); background: #fff5eb; }
+.map-zoom-icon { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 6px; color: #fff; background: var(--red); font-size: 1rem; line-height: 1; }
+.map-zoom[aria-pressed="true"] .map-zoom-icon { font-size: 0; }
+.map-zoom[aria-pressed="true"] .map-zoom-icon::before { content: '−'; font-size: 1rem; }
+.map {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+.map-column.map-zoomed {
+  position: fixed;
+  z-index: 101;
+  top: 50%;
+  left: 50%;
+  width: min(94vw, 1500px);
+  height: min(90vh, 1000px);
+  height: min(90dvh, 1000px);
+  min-height: 240px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fffaf0;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+}
+body.map-lightbox-open::before {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: rgb(20 21 31 / 78%);
+  content: '';
+  backdrop-filter: blur(3px);
 }
 .map-img, .map-overlay {
   height: 100%;
   width: 100%;
+  object-fit: fill;
+  transition: transform 220ms ease;
 }
+.map-column.map-zoomed .map-img, .map-column.map-zoomed .map-overlay { transform: scale(1); }
 .map-overlay {
   position: absolute;
   top: 0px;
@@ -212,6 +274,11 @@ body:has(.adventure-home) .page {
   padding: 3px;
   border-top: 2px solid #000000;
 }
+#teacher-panel-header, #teacher-panel-description {
+  margin-left: 10px;
+  padding: 0.5rem 0.75rem;
+  font-weight: 900;
+}
 #teacher-panel-map, #teacher-panel-list {
   flex: 1 1 0;
   min-height: 0;
@@ -222,7 +289,8 @@ body:has(.adventure-home) .page {
   min-width: 0;
   height: 75vh;
   border: 3px solid #000000;
-  margin: 3px;
+  margin: 3px auto;
+  justify-self: center;
 }
 #teacher-panel-list {
   flex-direction: column;

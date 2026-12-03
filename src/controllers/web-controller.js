@@ -1,8 +1,20 @@
 export function createWebController(container) {
   return {
     home(req, res) {
+      if (req.currentUser) {
+        res.redirect('/adventure');
+        return;
+      }
+
       res.render('pages/home', {
         title: 'Home',
+        features: container.config.features,
+        pageStylesheet: '/css/home.css',
+      });
+    },
+    adventure(req, res) {
+      res.render('pages/adventure', {
+        title: 'Adventure',
         features: container.config.features,
       });
     },

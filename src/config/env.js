@@ -124,6 +124,8 @@ const rawSchema = z.object({
 
   LOADTEST_ALLOWED_HOSTS: z.string().optional().default('127.0.0.1,localhost'),
   LOADTEST_ALLOW_PRODUCTION: bool(false),
+
+  PROJECT_MANAGER: bool(false),
 });
 
 export class ConfigError extends Error {
@@ -298,6 +300,9 @@ export function parseConfig(source) {
       allowedHosts: parseList(raw.LOADTEST_ALLOWED_HOSTS),
       allowProduction: raw.LOADTEST_ALLOW_PRODUCTION,
     },
+    project: {
+      projectManager: raw.PROJECT_MANAGER,
+    }
   };
 
   const dependencyErrors = validateFeatureDependencies(config);

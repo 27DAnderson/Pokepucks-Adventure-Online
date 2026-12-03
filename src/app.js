@@ -75,6 +75,7 @@ export function createApp(container) {
   app.use((req, res, next) => {
     res.locals.appName = config.appName;
     res.locals.features = config.features;
+    res.locals.projectManager = config.project.projectManager;
     next();
   });
 
