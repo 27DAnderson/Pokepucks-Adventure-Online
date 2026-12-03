@@ -3,7 +3,18 @@
 <div class="teacher-panel-stuff" id="teacher-panel-map">
     <img src="img/images.jpg" id="map-img" class="map-img">
 </div>
-<div class="teacher-panel-stuff" id="teacher-panel-list">player list</div>
+<div class="teacher-panel-stuff" id="teacher-panel-list">
+  <h2>Players</h2>
+  <% if (players.length === 0){ %>
+    <p>No players found</p>
+  <% } else { %>
+    <ul>
+      <% players.forEach((player) => { %>
+        <li><%= player.display_name %></li>
+        <% }); %>
+    </ul>
+  <% } %>
+</div>
 <% if (socketEnabled) { %>
   <script nonce="<%= cspNonce %>" src="/socket.io/socket.io.js"></script>
   <script nonce="<%= cspNonce %>" src="/js/teacher-socket.js"></script>

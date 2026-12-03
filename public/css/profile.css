@@ -134,3 +134,20 @@
     pointer-events: none;
     transform: translate(-50%, -50%);
 }
+.badge-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 8px;
+    overflow: auto;
+    border-radius: 8px;
+    padding: 4px;
+}
+.badge-image img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
