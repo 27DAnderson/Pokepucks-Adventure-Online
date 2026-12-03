@@ -21,7 +21,7 @@ export function securityHeaders(config) {
           objectSrc: ["'none'"],
           frameAncestors: ["'none'"],
           formAction: ["'self'"],
-          imgSrc: ["'self'", 'data:'],
+          imgSrc: ["'self'", 'data:', 'https://raw.githubusercontent.com'],
           styleSrc: ["'self'", (req, res) => `'nonce-${res.locals.cspNonce}'`],
           scriptSrc: ["'self'", (req, res) => `'nonce-${res.locals.cspNonce}'`],
           connectSrc: ["'self'"],
