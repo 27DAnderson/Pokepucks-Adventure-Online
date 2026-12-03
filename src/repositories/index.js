@@ -23,6 +23,9 @@ export function createUserRepository(db) {
         .where({ id })
         .update({ ...patch, updated_at: trx.fn.now() });
     },
+    async listUsersByDisplayName(trx = knex) {
+      return trx('users').select('id', 'display_name').orderBy('display_name');
+    },
   };
 }
 

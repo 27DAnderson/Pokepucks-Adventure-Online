@@ -12,10 +12,12 @@ export function createWebController(container) {
         socketEnabled: container.config.features.socketIo,
       });
     },
-    teacher(req, res) {
+    async teacher(req, res) {
+      const players = await container.users.listUsersByDisplayName();
       res.render('pages/teacher', {
         title: 'Teacher',
         socketEnabled: container.config.features.socketIo,
+        players,
       });
     }
   };

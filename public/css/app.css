@@ -224,6 +224,9 @@ body:has(.adventure-home) .page {
   border: 3px solid #000000;
   margin: 3px;
 }
+#teacher-panel-list {
+  flex-direction: column;
+}
 .page:has(> #teacher-panel-map) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
