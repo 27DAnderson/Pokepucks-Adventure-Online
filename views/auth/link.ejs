@@ -36,7 +36,15 @@
     <div class="cont-head">
       Badges
     </div>
-    <div class="badge-grid"></div>
+    <div class="badge-grid">
+      <% badges.forEach((badge) => { %>
+        <div class="badge-card">
+          <div class="badge-image">
+            <img src="<%= badge.image %>" alt="<%= badge.name %>" />
+          </div>
+        </div>
+      <% }) %>
+    </div>
   </div>
 </div>
 <% if (features.localAuth) { %>

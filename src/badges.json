@@ -1,34 +1,34 @@
 [
     {
         "name": "Boulder Badge",
-        "image": "/public/img/BoulderBadge.png"
+        "image": "/img/BoulderBadge.png"
     },
     {
         "name": "Cascade Badge",
-        "image": "/public/img/CascadeBadge.png"
+        "image": "/img/CascadeBadge.png"
     },
     {
         "name": "Thunder Badge",
-        "image": "/public/img/ThunderBadge.png"
+        "image": "/img/ThunderBadge.png"
     },
     {
         "name": "Rainbow Badge",
-        "image": "/public/img/RainbowBadge.jpg"
+        "image": "/img/RainbowBadge.png"
     },
     {
         "name": "Soul Badge",
-        "image": "/public/img/SoulBadge.png"
+        "image": "/img/SoulBadge.png"
     },
     {
         "name": "Marsh Badge",
-        "image": "/public/img/MarshBadge.jpg"
+        "image": "/img/MarshBadge.png"
     },
     {
         "name": "Volcano Badge",
-        "image": "/public/img/VolcanoBadge.jpg"
+        "image": "/img/VolcanoBadge.png"
     },
     {
         "name": "Earth Badge",
-        "image": "/public/img/EarthBadge.png"
+        "image": "/img/EarthBadge.png"
     }
 ]

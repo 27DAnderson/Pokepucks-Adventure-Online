@@ -3,6 +3,7 @@ import { titles } from '../titles.js';
 import { banners } from '../banners.js';
 
 const slammerData = JSON.parse(readFileSync(new URL('../slammers.json', import.meta.url), 'utf8'));
+const badgeData = JSON.parse(readFileSync(new URL('../badges.json', import.meta.url), 'utf8'));
 
 export function createAccountController(container) {
   const { userService, localAuth, config } = container;
@@ -17,6 +18,7 @@ export function createAccountController(container) {
           titles,
           banners,
           slammers: slammerData.slammers,
+          badges: badgeData,
           identities,
           features: config.features,
           error: req.query.error || null,
