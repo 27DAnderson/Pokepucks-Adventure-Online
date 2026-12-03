@@ -30,10 +30,20 @@
     <div class="slammer-vb">
       <% slammers.forEach((slammer) => { %>
         <article class="slammer-card<%= slammer.unlocked ? '' : ' slammer-card--locked' %>">
-          <div class="slammer-name"><%= slammer.unlocked ? slammer.name.toUpperCase() : '???' %></div>
-          <div class="wins-key"><%= Math.floor(Math.random() * 100) %> | <%= Math.floor(Math.random() * 100) %> | <%= Math.floor(Math.random() * 100) %></div>
+          <div class="slammer-info">
+            <div class="slammer-name"><%= slammer.unlocked ? slammer.name.toUpperCase() : '???' %></div>
+            <% if (slammer.unlocked) { %>
+              <div class="pokemon-types" data-pokemon-name="<%= slammer.name.toLowerCase() %>" aria-label="Pokémon types"></div>
+            <% } %>
+          </div>
+          <% if (slammer.unlocked) { %>
+            <div class="wins-key"><%= Math.floor(Math.random() * 100) %> | <%= Math.floor(Math.random() * 100) %> | <%= Math.floor(Math.random() * 100) %></div>
+          <% } %>
           <div class="image-cont">
             <img data-pokemon-name="<%= slammer.name.toLowerCase() %>" data-unlocked="<%= slammer.unlocked %>" class="pokemon-thumbnail<%= slammer.unlocked ? '' : ' pokemon-thumbnail--locked' %>" alt="<%= slammer.name %>" loading="lazy" decoding="async">
+            <% if (slammer.unlocked) { %>
+              <div class="weight"><%= slammer.weight === "heavy" ? "•••" : slammer.weight === "light" ? "•" : "••" %></div>
+            <% } %>
           </div>
         </article>
       <% }) %>

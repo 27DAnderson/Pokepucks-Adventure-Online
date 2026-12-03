@@ -115,13 +115,39 @@
 .pokemon-thumbnail--locked {
     filter: grayscale(1) brightness(0);
 }
-.slammer-name {
+.slammer-info {
+    display: flex;
     flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+}
+.slammer-name {
     min-width: 0;
     font-weight: bold;
     font-size: 1rem;
     text-transform: capitalize;
     overflow-wrap: anywhere;
+}
+.pokemon-types {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-height: 16px;
+}
+.pokemon-type-icon {
+    display: block;
+    width: auto;
+    max-width: 60px;
+    height: 15px;
+    object-fit: contain;
+}
+.weight {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
 }
 .cont-head {
     color: white;

@@ -16,6 +16,10 @@ describe('PokeAPI slammer sprites', () => {
                   },
                 },
               },
+              types: [
+                { type: { name: url.endsWith('bulbasaur') ? 'grass' : 'fire' } },
+                ...(url.endsWith('bulbasaur') ? [{ type: { name: 'poison' } }] : []),
+              ],
             };
           },
         };
@@ -40,11 +44,16 @@ describe('PokeAPI slammer sprites', () => {
         name: 'bulbasaur',
         svgUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/1.svg',
         color: '#88cc44',
+        types: [
+          { name: 'grass', iconUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/12.png' },
+          { name: 'poison', iconUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/4.png' },
+        ],
       },
       {
         name: 'charmander',
         svgUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/4.svg',
         color: '#88cc44',
+        types: [{ name: 'fire', iconUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/10.png' }],
       },
     ]);
     expect(secondResult).toEqual(firstResult);
@@ -66,7 +75,10 @@ describe('PokeAPI slammer sprites', () => {
         : {
             ok: true,
             async json() {
-              return { sprites: { other: { dream_world: { front_default: 'https://example.com/image.svg' } } } };
+              return {
+                sprites: { other: { dream_world: { front_default: 'https://example.com/image.svg' } } },
+                types: [{ type: { name: 'electric' } }],
+              };
             },
           },
     );
@@ -76,8 +88,13 @@ describe('PokeAPI slammer sprites', () => {
     });
 
     await expect(sprites.getAll()).resolves.toEqual([
-      { name: 'missing', svgUrl: null, color: null },
-      { name: 'invalid', svgUrl: null, color: null },
+      { name: 'missing', svgUrl: null, color: null, types: [] },
+      {
+        name: 'invalid',
+        svgUrl: null,
+        color: null,
+        types: [{ name: 'electric', iconUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/13.png' }],
+      },
     ]);
   });
 });
