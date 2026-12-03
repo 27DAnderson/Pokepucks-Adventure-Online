@@ -24,6 +24,39 @@ const locations = [
     visible: false,
     unlocked: false,
   },
+  {
+    name: "Route 2",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Viridian Forest",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ];
 
 //player object
@@ -71,26 +104,27 @@ btn3.addEventListener("click", () => {
 //✓ 
 setInterval(() => {
   for (let i = 0; i < locations.length; i++) {
-  const location = locations[i];
-  const marker = document.getElementById(`map-marker-${i + 1}`);
-  if (!location.unlocked) {
-    marker.style.display = "none";
-  } else {
-    marker.style.display = "block";
-  }
-  if (location.completed) {
-    marker.style.background = "green";
-    marker.innerHTML = "✓";
-    //next location unlocked
-    if (i + 1 < locations.length) {
-      locations[i + 1].unlocked = true;
-      locations[i + 1].visible = true;
+    const location = locations[i];
+    const marker = document.getElementById(`map-marker-${i + 1}`);
+    if (!location.unlocked) {
+      marker.style.display = "none";
+    } else {
+      marker.style.display = "block";
     }
-  } else {
-    marker.style.background = "red";
-    marker.innerHTML = "!";
+    if (location.completed) {
+      marker.style.background = "green";
+      marker.innerHTML = "✓";
+      //next location unlocked
+      if (i + 1 < locations.length) {
+        locations[i + 1].unlocked = true;
+        locations[i + 1].visible = true;
+      }
+    } else {
+      marker.style.background = "red";
+      marker.innerHTML = "!";
+    }
   }
-}}, 200);
+}, 200);
 
 //completion key bind
 document.addEventListener("keydown", (event) => {
