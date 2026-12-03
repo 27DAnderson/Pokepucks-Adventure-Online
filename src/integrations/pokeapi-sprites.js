@@ -1,0 +1,124 @@
+import { readFileSync } from 'node:fs';
+import sharp from 'sharp';
+
+const { slammers } = JSON.parse(readFileSync(new URL('../slammers.json', import.meta.url), 'utf8'));
+const POKEAPI_BASE_URL = 'https://pokeapi.co/api/v2/pokemon/';
+const POKEAPI_SPRITE_PREFIX = 'https://raw.githubusercontent.com/PokeAPI/sprites/';
+
+export async function getDominantSvgColor(svgMarkup) {
+  if (typeof svgMarkup !== 'string' || Buffer.byteLength(svgMarkup) > 1_000_000) {
+    return null;
+  }
+
+  try {
+    const { data, info } = await sharp(Buffer.from(svgMarkup), {
+      density: 96,
+      limitInputPixels: 1_000_000,
+    })
+      .resize({ width: 128, height: 128, fit: 'inside', withoutEnlargement: true })
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const colorBuckets = new Map();
+
+    for (let index = 0; index < data.length; index += info.channels) {
+      const red = data[index];
+      const green = data[index + 1];
+      const blue = data[index + 2];
+      const alpha = data[index + 3];
+      if (alpha < 200) {
+        continue;
+      }
+
+      const bucket = (red >> 3) * 1024 + (green >> 3) * 32 + (blue >> 3);
+      const current = colorBuckets.get(bucket) ?? { count: 0, red: 0, green: 0, blue: 0 };
+      current.count += 1;
+      current.red += red;
+      current.green += green;
+      current.blue += blue;
+      colorBuckets.set(bucket, current);
+    }
+
+    let dominant = null;
+    for (const candidate of colorBuckets.values()) {
+      if (!dominant || candidate.count > dominant.count) {
+        dominant = candidate;
+      }
+    }
+
+    if (!dominant) {
+      return null;
+    }
+
+    const toHex = (value) => Math.round(value / dominant.count).toString(16).padStart(2, '0');
+    return `#${toHex(dominant.red)}${toHex(dominant.green)}${toHex(dominant.blue)}`;
+  } catch {
+    return null;
+  }
+}
+
+export function createPokeApiSprites({ logger, fetchImpl = fetch, slammerList = slammers, cacheTtlMs = 60 * 60 * 1000 }) {
+  const cache = new Map();
+
+  async function fetchDreamWorldSvg(name) {
+    const cached = cache.get(name);
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.promise;
+    }
+
+    const promise = (async () => {
+      try {
+        const response = await fetchImpl(`${POKEAPI_BASE_URL}${encodeURIComponent(name.toLowerCase())}`, {
+          headers: { accept: 'application/json' },
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!response.ok) {
+          logger?.warn({ name, status: response.status }, 'PokeAPI sprite lookup failed');
+          return { svgUrl: null, color: null };
+        }
+
+        const pokemon = await response.json();
+        const spriteUrl = pokemon?.sprites?.other?.dream_world?.front_default;
+        if (
+          typeof spriteUrl !== 'string' ||
+          !spriteUrl.startsWith(POKEAPI_SPRITE_PREFIX) ||
+          !spriteUrl.toLowerCase().endsWith('.svg')
+        ) {
+          return { svgUrl: null, color: null };
+        }
+
+        try {
+          const spriteResponse = await fetchImpl(spriteUrl, {
+            headers: { accept: 'image/svg+xml' },
+            signal: AbortSignal.timeout(10_000),
+          });
+          if (!spriteResponse.ok) {
+            return { svgUrl: spriteUrl, color: null };
+          }
+          const color = await getDominantSvgColor(await spriteResponse.text());
+          return { svgUrl: spriteUrl, color };
+        } catch (error) {
+          logger?.warn({ err: error, name }, 'PokeAPI sprite color lookup failed');
+          return { svgUrl: spriteUrl, color: null };
+        }
+      } catch (error) {
+        logger?.warn({ err: error, name }, 'PokeAPI sprite lookup failed');
+        return { svgUrl: null, color: null };
+      }
+    })();
+
+    cache.set(name, { promise, expiresAt: Date.now() + cacheTtlMs });
+    return promise;
+  }
+
+  return {
+    async getAll() {
+      return Promise.all(
+        slammerList.map(async ({ name }) => ({
+          name,
+          ...(await fetchDreamWorldSvg(name)),
+        })),
+      );
+    },
+  };
+}

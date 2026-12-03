@@ -37,12 +37,16 @@
     align-items: center;
     flex-direction: row;
     width: 100%;
-    height: 50vh;
+    height: 60vh;
+    gap: clamp(0px, 1.5vw, 20px);
+    padding-inline: clamp(0px, 1.5vw, 20px);
 }
 .slammers, .badges {
     height: 100%;
-    width: 50%;
-    margin: 10px 30px;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    margin: 10px clamp(0px, 1vw, 12px);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -53,24 +57,71 @@
 }
 .slammer-vb {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(700px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    gap: 12px;
+    gap: clamp(0px, 1vw, 12px);
     overflow: auto;
     border-radius: 8px;
+    scrollbar-color: var(--red-dark) var(--paper-deep);
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+}
+.slammer-vb::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+.slammer-vb::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: var(--paper-deep);
+}
+.slammer-vb::-webkit-scrollbar-thumb {
+    border: 2px solid var(--paper-deep);
+    border-radius: 999px;
+    background: var(--red-dark);
+}
+.slammer-vb::-webkit-scrollbar-thumb:hover {
+    background: var(--red);
 }
 .slammer-card {
     min-width: 0;
     padding: 12px;
     border-radius: 10px;
     color: white;
-    background: var(--red);
+    background: color-mix(in srgb, var(--slammer-color, var(--red)) 50%, #000);
     box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+    align-items: center;
+    height: 90px;
+}
+.slammer-card--locked {
+    background: gray;
+}
+.image-cont {
+    position: relative;
+    display: flex;
+    flex: 0 1 35%;
+    justify-content: flex-end;
+    min-width: 0;
+    max-width: 150px;
+}
+.pokemon-thumbnail {
+    width: 100%;
+    min-width: 0;
+    height: 100px;
+    object-fit: contain;
+}
+.pokemon-thumbnail--locked {
+    filter: grayscale(1) brightness(0);
 }
 .slammer-name {
+    flex: 1 1 auto;
+    min-width: 0;
     font-weight: bold;
     font-size: 1rem;
     text-transform: capitalize;
+    overflow-wrap: anywhere;
 }
 .cont-head {
     color: white;
@@ -79,6 +130,19 @@
     width: fit-content;
     border-radius: 5px;
     text-transform: uppercase;
+}
+.head-flex {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 200px;
+    justify-content: space-between;
+}
+.wins-key {
+    font-weight: bold;
+    display: flex;
+    flex: 0 0 20%;
+    justify-content: end;
 }
 .dropdowns {
     display: flex;

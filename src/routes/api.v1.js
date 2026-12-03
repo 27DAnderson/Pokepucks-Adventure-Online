@@ -27,6 +27,21 @@ export function createApiV1Router(container) {
    */
   router.get('/me', requireAuthentication(), api.me);
 
+  /**
+   * @openapi
+   * /api/v1/slammers/sprites:
+   *   get:
+  *     summary: Get Pokémon SVGs for the slammer Pokémon
+   *     security:
+   *       - cookieAuth: []
+   *     responses:
+   *       200:
+  *         description: Slammer names, PokeAPI Dream World SVG URLs, and each sprite's dominant rendered color
+   *       401:
+   *         description: Authentication required
+   */
+  router.get('/slammers/sprites', requireAuthentication(), api.slammerSprites);
+
   if (container.config.features.formbarHttpExample && container.formbarHttpExample) {
     router.get('/examples/formbar', requireAuthentication(), api.exampleFormbarHttp);
   }
