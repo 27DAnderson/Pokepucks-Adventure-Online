@@ -404,4 +404,15 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+//when you click on a location, it should move the player marker to that location
+markers.forEach((marker, index) => {
+  marker.addEventListener("click", () => {
+    player.currentLocation = locations[index];
+    playerMarker.style.top = locations[index].x + "%";
+    playerMarker.style.left = locations[index].y + "%";
+  });
+});
+
+//need to make sure you can only see nearby places
+
 //other players markers, need sockets basically
