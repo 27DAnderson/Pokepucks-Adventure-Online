@@ -17,6 +17,13 @@ describe('csrf and open redirects', () => {
     expect(res.status).toBe(403);
   });
 
+  it('allows PokeAPI sprite images through the image CSP', async () => {
+    ctx = await createTestApp();
+    const res = await ctx.request.get('/auth/login');
+    expect(res.headers['content-security-policy']).toContain('img-src \'self\' data: https://raw.githubusercontent.com');
+    expect(res.text).toContain("img-src 'self' data: https://raw.githubusercontent.com");
+  });
+
   it('does not redirect to an external URL', async () => {
     ctx = await createTestApp();
     const { default: request } = await import('supertest');

@@ -23,6 +23,7 @@ import { createLocalAuthService } from '#services/local-auth-service.js';
 import { createFormbarOAuth, createFormbarHttpClient, createFormbarWsManager, createFormbarWsExample } from '#integrations/formbar/index.js';
 import { createFormbarHttpExample } from '#integrations/formbar/examples/http-example.js';
 import { createEntraProvider } from '#integrations/entra/index.js';
+import { createPokeApiSprites } from '#integrations/pokeapi-sprites.js';
 
 export async function createContainer({ config, logger }) {
   const auditLogger = createAuditLogger(logger);
@@ -89,6 +90,7 @@ export async function createContainer({ config, logger }) {
   }
 
   const entraProvider = config.features.entraAuth ? createEntraProvider({ config, logger }) : null;
+  const slammerSprites = config.features.api ? createPokeApiSprites({ logger }) : null;
 
   return {
     config,
@@ -114,6 +116,7 @@ export async function createContainer({ config, logger }) {
     formbarWs,
     formbarWsExampleUnsubscribe,
     entraProvider,
+    slammerSprites,
     io: null,
     jobs: null,
     ready: { value: false },

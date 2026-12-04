@@ -65,7 +65,7 @@ export function createAuthController(container) {
           container.io.in(sessionId).disconnectSockets();
         }
         container.auditLogger.info({ userId: req.currentUser?.id, eventType: 'logout' }, 'logout');
-        res.redirect('/auth/login');
+        res.redirect('/');
       } catch (error) {
         next(error);
       }

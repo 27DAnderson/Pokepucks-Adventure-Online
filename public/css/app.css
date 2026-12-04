@@ -186,17 +186,79 @@ body:has(.adventure-home) .page {
   padding: 3px;
   border-left: 2px solid #000000;
 }
-.map {
-  flex: 0 0 1100px;
-  width: 1100px;
-  min-height: 0;
-  background-color: #ffffff;
+.map-column {
   position: relative;
+  display: flex;
+  flex: 0 0 1100px;
+  flex-direction: column;
+  width: 1100px;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+}
+.map-toolbar {
+  position: absolute;
+  z-index: 3;
+  top: 0.7rem;
+  right: 0.7rem;
+}
+.map-zoom {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #dfd1bd;
+  border-radius: 9px;
+  color: var(--ink);
+  background: #fffefa;
+  box-shadow: 0 2px 0 rgb(68 46 37 / 8%);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.map-zoom:hover { border-color: var(--red); background: #fff5eb; }
+.map-zoom-icon { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 6px; color: #fff; background: var(--red); font-size: 1rem; line-height: 1; }
+.map-zoom[aria-pressed="true"] .map-zoom-icon { font-size: 0; }
+.map-zoom[aria-pressed="true"] .map-zoom-icon::before { content: '−'; font-size: 1rem; }
+.map {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+.map-column.map-zoomed {
+  position: fixed;
+  z-index: 101;
+  top: 50%;
+  left: 50%;
+  width: min(94vw, 1500px);
+  height: min(90vh, 1000px);
+  height: min(90dvh, 1000px);
+  min-height: 240px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fffaf0;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+}
+body.map-lightbox-open::before {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: rgb(20 21 31 / 78%);
+  content: '';
+  backdrop-filter: blur(3px);
 }
 .map-img, .map-overlay {
   height: 100%;
   width: 100%;
+  object-fit: fill;
+  transition: transform 220ms ease;
 }
+.map-column.map-zoomed .map-img, .map-column.map-zoomed .map-overlay { transform: scale(1); }
 .map-overlay {
   position: absolute;
   top: 0px;
@@ -251,6 +313,36 @@ body:has(.adventure-home) .page {
   background-color: #ffffff;
   padding: 3px;
   border-top: 2px solid #000000;
+}
+#teacher-panel-header, #teacher-panel-description {
+  margin-left: 10px;
+  padding: 0.5rem 0.75rem;
+  font-weight: 900;
+}
+#teacher-panel-map, #teacher-panel-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  background-color: #ffffff;
+  display: flex;
+  width: 100vh;
+  min-width: 0;
+  height: 75vh;
+  border: 3px solid #000000;
+  margin: 3px auto;
+  justify-self: center;
+}
+#teacher-panel-list {
+  flex-direction: column;
+}
+.page:has(> #teacher-panel-map) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+}
+.page:has(> #teacher-panel-map) > h1,
+.page:has(> #teacher-panel-map) > p {
+  grid-column: 1 / -1;
 }
 .hero-copy { position: relative; z-index: 1; max-width: 590px; }
 .eyebrow {
@@ -365,6 +457,9 @@ body:has(.adventure-home) .page {
   .site-header nav { gap: 0.1rem; }
   .site-header nav > a, .site-header nav button { min-height: 36px; padding: 0.4rem 0.55rem; font-size: 0.8rem; }
   .page { width: min(100% - 1.25rem, 620px); margin: 1.5rem auto; }
+  .page:has(> #teacher-panel-map) { grid-template-columns: minmax(0, 1fr); }
+  .page:has(> #teacher-panel-map) #teacher-panel-map,
+  .page:has(> #teacher-panel-map) #teacher-panel-list { height: 45vh; }
   .adventure-hero { grid-template-columns: 1fr; gap: 0.5rem; padding: 2rem 1.5rem 1rem; }
   .hero-art { min-height: 240px; }
   .sunburst { width: 230px; }
@@ -385,4 +480,19 @@ body:has(.adventure-home) .page {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+div.pokemon {
+  width: 150px;
+  height: 150px;
+  background-color: #f0f0f0;
+  border: 2px solid #aaa;
+  margin: 10px;
+  display: inline-block;
+}
+
+div.pokemon .name {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 80%;
 }

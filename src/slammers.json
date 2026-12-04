@@ -1,0 +1,242 @@
+{
+    "slammers": [
+        {
+            "name": "bulbasaur",
+            "weight": "light",
+            "element": "grass",
+            "ability": "cut",
+            "unlocked": true
+        },
+        {
+            "name": "charmander",
+            "weight": "light",
+            "element": "fire",
+            "ability": "none",
+            "unlocked": false
+        },
+        {
+            "name": "squirtle",
+            "weight": "light",
+            "element": "water",
+            "ability": "surf",
+            "unlocked": true
+        },
+        {
+            "name": "pikachu",
+            "weight": "light",
+            "element": "electric",
+            "ability": "none",
+            "unlocked": false
+        },
+        {
+            "name": "machop",
+            "weight": "medium",
+            "element": "fighting",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "jigglypuff",
+            "weight": "light",
+            "element": "normal",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "meowth",
+            "weight": "light",
+            "element": "normal",
+            "ability": "cut",
+            "unlocked": true
+        },
+        {
+            "name": "vaporeon",
+            "weight": "light",
+            "element": "water",
+            "ability": "surf",
+            "unlocked": true
+        },
+        {
+            "name": "jolteon",
+            "weight": "light",
+            "element": "electric",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "flareon",
+            "weight": "light",
+            "element": "fire",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "onix",
+            "weight": "heavy",
+            "element": "rock",
+            "ability": "dig",
+            "unlocked": true
+        },
+        {
+            "name": "snorlax",
+            "weight": "heavy",
+            "element": "normal",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "lapras",
+            "weight": "heavy",
+            "element": "water",
+            "ability": "surf",
+            "unlocked": true
+        },
+        {
+            "name": "tangela",
+            "weight": "medium",
+            "element": "grass",
+            "ability": "cut",
+            "unlocked": true
+        },
+        {
+            "name": "kadabra",
+            "weight": "medium",
+            "element": "psychic",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "magmar",
+            "weight": "medium",
+            "element": "fire",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "scyther",
+            "weight": "medium",
+            "element": "bug",
+            "ability": "cut",
+            "unlocked": false
+        },
+        {
+            "name": "machamp",
+            "weight": "heavy",
+            "element": "fighting",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "gengar",
+            "weight": "medium",
+            "element": "ghost",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "igglybuff",
+            "weight": "light",
+            "element": "normal",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "pichu",
+            "weight": "light",
+            "element": "electric",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "magikarp",
+            "weight": "light",
+            "element": "water",
+            "ability": "surf",
+            "unlocked": true
+        },
+        {
+            "name": "articuno",
+            "weight": "light",
+            "element": "ice",
+            "ability": "fly",
+            "unlocked": true
+        },
+        {
+            "name": "zapdos",
+            "weight": "light",
+            "element": "electric",
+            "ability": "fly",
+            "unlocked": true
+        },
+        {
+            "name": "moltres",
+            "weight": "light",
+            "element": "fire",
+            "ability": "fly",
+            "unlocked": true
+        },
+        {
+            "name": "wigglytuff",
+            "weight": "light",
+            "element": "normal",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "alakazam",
+            "weight": "medium",
+            "element": "psychic",
+            "ability": "none",
+            "unlocked": true
+        },
+        {
+            "name": "pidgeot",
+            "weight": "medium",
+            "element": "normal",
+            "ability": "fly",
+            "unlocked": true
+        },
+        {
+            "name": "abra",
+            "weight": "light",
+            "element": "psychic",
+            "ability": "teleport",
+            "unlocked": false
+        },
+        {
+            "name": "charizard",
+            "weight": "heavy",
+            "element": "fire",
+            "ability": "fly",
+            "unlocked": true
+        },
+        {
+            "name": "blastoise",
+            "weight": "heavy",
+            "element": "water",
+            "ability": "none",
+            "unlocked": false
+        },
+        {
+            "name": "venusaur",
+            "weight": "heavy",
+            "element": "grass",
+            "ability": "none",
+            "unlocked": false
+        },
+        {
+            "name": "aerodactyl",
+            "weight": "light",
+            "element": "rock",
+            "ability": "fly, from a fossil",
+            "unlocked": false
+        },
+        {
+            "name": "steelix",
+            "weight": "heavy",
+            "element": "steel",
+            "ability": "metal filament",
+            "unlocked": false
+        }
+    ]
+}

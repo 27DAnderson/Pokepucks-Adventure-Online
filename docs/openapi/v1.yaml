@@ -24,6 +24,29 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /slammers/sprites:
+    get:
+      summary: Get Pokémon SVGs for the slammer Pokémon
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Slammer names, PokeAPI Dream World SVG URLs, and each sprite's dominant rendered color
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name: { type: string }
+                        svgUrl: { type: string, nullable: true, format: uri }
+                        color: { type: string, nullable: true, pattern: '^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8})$' }
+        '401':
+          description: Authentication required
 components:
   securitySchemes:
     cookieAuth:
