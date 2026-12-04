@@ -149,6 +149,23 @@
     right: 0;
     bottom: 10px;
 }
+.hcont {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.hcont select {
+    color: white;
+    background-color: var(--red);
+    border: 1px solid var(--red);
+    padding: 8px;
+    width: fit-content;
+    border-radius: 5px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
 .cont-head {
     color: white;
     background-color: rgba(10, 10, 10, 0.671);

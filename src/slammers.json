@@ -4,211 +4,316 @@
             "name": "bulbasaur",
             "weight": "light",
             "ability": "cut",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 22,
+            "losses": 61,
+            "draws": 47
         },
         {
             "name": "charmander",
             "weight": "light",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 90,
+            "losses": 72,
+            "draws": 38
         },
         {
             "name": "squirtle",
             "weight": "light",
             "ability": "surf",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 70,
+            "losses": 56,
+            "draws": 60
         },
         {
             "name": "pikachu",
             "weight": "light",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 0,
+            "losses": 80,
+            "draws": 94
         },
         {
             "name": "machop",
             "weight": "medium",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 36,
+            "losses": 45,
+            "draws": 93
         },
         {
             "name": "jigglypuff",
             "weight": "light",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 95,
+            "losses": 50,
+            "draws": 25
         },
         {
             "name": "meowth",
             "weight": "light",
             "ability": "cut",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 92,
+            "losses": 23,
+            "draws": 44
         },
         {
             "name": "vaporeon",
             "weight": "light",
             "ability": "surf",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 53,
+            "losses": 62,
+            "draws": 27
         },
         {
             "name": "jolteon",
             "weight": "light",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 48,
+            "losses": 98,
+            "draws": 63
         },
         {
             "name": "flareon",
             "weight": "light",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 53,
+            "losses": 89,
+            "draws": 99
         },
         {
             "name": "onix",
             "weight": "heavy",
             "ability": "dig",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 81,
+            "losses": 30,
+            "draws": 23
         },
         {
             "name": "ditto",
             "weight": "light",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 11,
+            "losses": 11,
+            "draws": 56
         },
         {
             "name": "snorlax",
             "weight": "heavy",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 22,
+            "losses": 21,
+            "draws": 26
         },
         {
             "name": "lapras",
             "weight": "heavy",
             "ability": "surf",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 75,
+            "losses": 40,
+            "draws": 48
         },
         {
             "name": "tangela",
             "weight": "medium",
             "ability": "cut",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 6,
+            "losses": 32,
+            "draws": 52
         },
         {
             "name": "kadabra",
             "weight": "medium",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 49,
+            "losses": 2,
+            "draws": 52
         },
         {
             "name": "magmar",
             "weight": "medium",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 1,
+            "losses": 22,
+            "draws": 18
         },
         {
             "name": "scyther",
             "weight": "medium",
             "ability": "cut",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 75,
+            "losses": 5,
+            "draws": 42
         },
         {
             "name": "machamp",
             "weight": "heavy",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 32,
+            "losses": 35,
+            "draws": 31
         },
         {
             "name": "gengar",
             "weight": "medium",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 41,
+            "losses": 45,
+            "draws": 54
         },
         {
             "name": "igglybuff",
             "weight": "light",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 14,
+            "losses": 34,
+            "draws": 48
         },
         {
             "name": "pichu",
             "weight": "light",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 28,
+            "losses": 70,
+            "draws": 67
         },
         {
             "name": "magikarp",
             "weight": "light",
             "ability": "surf",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 35,
+            "losses": 71,
+            "draws": 23
         },
         {
             "name": "articuno",
             "weight": "light",
             "ability": "fly",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 65,
+            "losses": 48,
+            "draws": 93
         },
         {
             "name": "zapdos",
             "weight": "light",
             "ability": "fly",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 73,
+            "losses": 11,
+            "draws": 56
         },
         {
             "name": "moltres",
             "weight": "light",
             "ability": "fly",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 10,
+            "losses": 49,
+            "draws": 87
         },
         {
             "name": "wigglytuff",
             "weight": "light",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 42,
+            "losses": 39,
+            "draws": 1
         },
         {
             "name": "alakazam",
             "weight": "medium",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 65,
+            "losses": 83,
+            "draws": 73
         },
         {
             "name": "pidgeot",
             "weight": "medium",
             "ability": "fly",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 22,
+            "losses": 37,
+            "draws": 47
         },
         {
             "name": "abra",
             "weight": "light",
             "ability": "teleport",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 89,
+            "losses": 45,
+            "draws": 98
         },
         {
             "name": "charizard",
             "weight": "heavy",
             "ability": "fly",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 97,
+            "losses": 35,
+            "draws": 30
         },
         {
             "name": "blastoise",
             "weight": "heavy",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 26,
+            "losses": 99,
+            "draws": 61
         },
         {
             "name": "venusaur",
             "weight": "heavy",
             "ability": "none",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 24,
+            "losses": 9,
+            "draws": 54
         },
         {
             "name": "aerodactyl",
             "weight": "light",
             "ability": "fly, from a fossil",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 26,
+            "losses": 11,
+            "draws": 78
         },
         {
             "name": "steelix",
             "weight": "heavy",
             "ability": "metal filament",
-            "unlocked": true
+            "unlocked": true,
+            "wins": 67,
+            "losses": 21,
+            "draws": 59
         }
     ]
 }
