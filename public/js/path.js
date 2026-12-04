@@ -40,23 +40,302 @@ const locations = [
     visible: false,
     unlocked: false,
   },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  {
+    name: "Pewter City",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 3",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Mt. Moon",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 4",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Cerulean City",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 24",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 25",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 5",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 6",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Vermilion City",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 11",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Diglett's Cave",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 9",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 10",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Rock Tunnel",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Lavender Town",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 8",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Celadon City",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 7",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Saffron City",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 12",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 13",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 14",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 15",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Fuchsia City",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 16",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 17",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 18",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 19",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Seafoam Islands",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 20",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Cinnabar Island",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 21",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 22",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Route 23",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Victory Road",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
+  {
+    name: "Indigo Plateau",
+    x: 1,
+    y: 1,
+    completed: false,
+    visible: false,
+    unlocked: false,
+  },
 ];
 
 //player object
@@ -68,36 +347,27 @@ const playerMarker = document.getElementById("player");
 playerMarker.style.top = player.currentLocation.x + "%";
 playerMarker.style.left = player.currentLocation.y + "%";
 
-//event listeners for map markers
-const btn1 = document.getElementById("map-marker-1");
-const btn2 = document.getElementById("map-marker-2");
-const btn3 = document.getElementById("map-marker-3");
+const markers = locations.map((location, index) => {
+  const markerId = `map-marker-${index + 1}`;
+  let marker = document.getElementById(markerId);
 
-btn1.addEventListener("click", () => {
-  console.log("Pallet Town clicked");
-  player.currentLocation = locations[0];
+  if (!marker) {
+    marker = document.createElement("button");
+    marker.className = "map-marker";
+    marker.id = markerId;
+    document.getElementById("map").appendChild(marker);
+  }
 
-  const playerMarker = document.getElementById("player");
-  playerMarker.style.top = locations[0].x + "%";
-  playerMarker.style.left = locations[0].y + "%";
-});
+  marker.style.top = location.x + "%";
+  marker.style.left = location.y + "%";
+  marker.addEventListener("click", () => {
+    console.log(location.name + " clicked");
+    player.currentLocation = location;
+    playerMarker.style.top = location.x + "%";
+    playerMarker.style.left = location.y + "%";
+  });
 
-btn2.addEventListener("click", () => {
-  console.log("Route 1 clicked");
-  player.currentLocation = locations[1];
-
-  const playerMarker = document.getElementById("player");
-  playerMarker.style.top = locations[1].x + "%";
-  playerMarker.style.left = locations[1].y + "%";
-});
-
-btn3.addEventListener("click", () => {
-  console.log("Viridian City clicked");
-  player.currentLocation = locations[2];
-
-  const playerMarker = document.getElementById("player");
-  playerMarker.style.top = locations[2].x + "%";
-  playerMarker.style.left = locations[2].y + "%";
+  return marker;
 });
 
 //if each location is locked make it hidden, if unlocked show it, if completed make it green, if not completed make it red
@@ -105,7 +375,7 @@ btn3.addEventListener("click", () => {
 setInterval(() => {
   for (let i = 0; i < locations.length; i++) {
     const location = locations[i];
-    const marker = document.getElementById(`map-marker-${i + 1}`);
+    const marker = markers[i];
     if (!location.unlocked) {
       marker.style.display = "none";
     } else {
@@ -133,3 +403,5 @@ document.addEventListener("keydown", (event) => {
     console.log(player.currentLocation.name + " completed");
   }
 });
+
+//other players markers, need sockets basically
