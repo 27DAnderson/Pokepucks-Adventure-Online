@@ -4,6 +4,27 @@ import sharp from 'sharp';
 const { slammers } = JSON.parse(readFileSync(new URL('../slammers.json', import.meta.url), 'utf8'));
 const POKEAPI_BASE_URL = 'https://pokeapi.co/api/v2/pokemon/';
 const POKEAPI_SPRITE_PREFIX = 'https://raw.githubusercontent.com/PokeAPI/sprites/';
+const TYPE_ICON_BASE_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/';
+const TYPE_IDS = {
+  normal: 1,
+  fighting: 2,
+  flying: 3,
+  poison: 4,
+  ground: 5,
+  rock: 6,
+  bug: 7,
+  ghost: 8,
+  steel: 9,
+  fire: 10,
+  water: 11,
+  grass: 12,
+  electric: 13,
+  psychic: 14,
+  ice: 15,
+  dragon: 16,
+  dark: 17,
+  fairy: 18,
+};
 
 export async function getDominantSvgColor(svgMarkup) {
   if (typeof svgMarkup !== 'string' || Buffer.byteLength(svgMarkup) > 1_000_000) {
@@ -74,17 +95,24 @@ export function createPokeApiSprites({ logger, fetchImpl = fetch, slammerList = 
         });
         if (!response.ok) {
           logger?.warn({ name, status: response.status }, 'PokeAPI sprite lookup failed');
-          return { svgUrl: null, color: null };
+          return { svgUrl: null, color: null, types: [] };
         }
 
         const pokemon = await response.json();
+        const types = (pokemon?.types ?? [])
+          .map(({ type }) => type?.name)
+          .filter((typeName) => Object.hasOwn(TYPE_IDS, typeName))
+          .map((typeName) => ({
+            name: typeName,
+            iconUrl: `${TYPE_ICON_BASE_URL}${TYPE_IDS[typeName]}.png`,
+          }));
         const spriteUrl = pokemon?.sprites?.other?.dream_world?.front_default;
         if (
           typeof spriteUrl !== 'string' ||
           !spriteUrl.startsWith(POKEAPI_SPRITE_PREFIX) ||
           !spriteUrl.toLowerCase().endsWith('.svg')
         ) {
-          return { svgUrl: null, color: null };
+          return { svgUrl: null, color: null, types };
         }
 
         try {
@@ -93,17 +121,17 @@ export function createPokeApiSprites({ logger, fetchImpl = fetch, slammerList = 
             signal: AbortSignal.timeout(10_000),
           });
           if (!spriteResponse.ok) {
-            return { svgUrl: spriteUrl, color: null };
+            return { svgUrl: spriteUrl, color: null, types };
           }
           const color = await getDominantSvgColor(await spriteResponse.text());
-          return { svgUrl: spriteUrl, color };
+          return { svgUrl: spriteUrl, color, types };
         } catch (error) {
           logger?.warn({ err: error, name }, 'PokeAPI sprite color lookup failed');
-          return { svgUrl: spriteUrl, color: null };
+          return { svgUrl: spriteUrl, color: null, types };
         }
       } catch (error) {
         logger?.warn({ err: error, name }, 'PokeAPI sprite lookup failed');
-        return { svgUrl: null, color: null };
+        return { svgUrl: null, color: null, types: [] };
       }
     })();
 

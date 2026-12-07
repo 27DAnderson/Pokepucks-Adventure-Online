@@ -169,6 +169,13 @@ body:has(.adventure-home) .page {
   min-height: 0;
   border-top: 2px solid #000000;
 }
+.slammer-slot {
+  width: auto;
+  padding: 10px;
+}
+.slammer-slot .slammer-name {
+  overflow-wrap: normal;
+}
 .center-box {
   display: flex;
   flex: 1 1 0;
@@ -307,11 +314,13 @@ body.map-lightbox-open::before {
   transform: translate(-50%, -50%);
 }
 .bottom-panel {
-  flex: 0 0 clamp(120px, 22vh, 300px);
   min-height: 0;
-  overflow: auto;
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
   background-color: #ffffff;
   padding: 3px;
+  gap: 40px;
   border-top: 2px solid #000000;
 }
 #teacher-panel-header, #teacher-panel-description {

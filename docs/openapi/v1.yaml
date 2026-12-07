@@ -45,6 +45,13 @@ paths:
                         name: { type: string }
                         svgUrl: { type: string, nullable: true, format: uri }
                         color: { type: string, nullable: true, pattern: '^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8})$' }
+                        types:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              name: { type: string }
+                              iconUrl: { type: string, format: uri }
         '401':
           description: Authentication required
 components:

@@ -22,18 +22,37 @@
 <div class="profile-content">
   <div class="slammers" data-sprite-api="<%= features.api ? 'true' : 'false' %>">
     <div class="head-flex">
-      <div class="cont-head">
-        Slammers
+      <div class="hcont">
+        <div class="cont-head">
+          Slammers
+        </div>
+        <select id="slammer-sort" name="slammerSort">
+          <option value="playtime">Play Time</option>
+          <option value="percentage">Win Percentage</option>
+          <option value="name">Name</option>
+          <option value="weight">Weight</option>
+          <option value="type">Type</option>
+        </select>
       </div>
       <div class="wins-key">WINS | LOSSES | DRAWS</div>
     </div>
     <div class="slammer-vb">
       <% slammers.forEach((slammer) => { %>
         <article class="slammer-card<%= slammer.unlocked ? '' : ' slammer-card--locked' %>">
-          <div class="slammer-name"><%= slammer.unlocked ? slammer.name.toUpperCase() : '???' %></div>
-          <div class="wins-key"><%= Math.floor(Math.random() * 100) %> | <%= Math.floor(Math.random() * 100) %> | <%= Math.floor(Math.random() * 100) %></div>
+          <div class="slammer-info">
+            <div class="slammer-name"><%= slammer.unlocked ? slammer.name.toUpperCase() : '???' %></div>
+            <% if (slammer.unlocked) { %>
+              <div class="pokemon-types" data-pokemon-name="<%= slammer.name.toLowerCase() %>" aria-label="Pokémon types"></div>
+            <% } %>
+          </div>
+          <% if (slammer.unlocked) { %>
+            <div class="wins-key"><%= slammer.wins %> | <%= slammer.losses %> | <%= slammer.draws %></div>
+          <% } %>
           <div class="image-cont">
             <img data-pokemon-name="<%= slammer.name.toLowerCase() %>" data-unlocked="<%= slammer.unlocked %>" class="pokemon-thumbnail<%= slammer.unlocked ? '' : ' pokemon-thumbnail--locked' %>" alt="<%= slammer.name %>" loading="lazy" decoding="async">
+            <% if (slammer.unlocked) { %>
+              <div class="weight"><%= slammer.weight === "heavy" ? "•••" : slammer.weight === "light" ? "•" : "••" %></div>
+            <% } %>
           </div>
         </article>
       <% }) %>
