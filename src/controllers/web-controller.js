@@ -1,3 +1,7 @@
+import { readFileSync } from 'node:fs';
+
+const slammerData = JSON.parse(readFileSync(new URL('../slammers.json', import.meta.url), 'utf8'));
+
 export function createWebController(container) {
   return {
     home(req, res) {
@@ -15,6 +19,8 @@ export function createWebController(container) {
     adventure(req, res) {
       res.render('pages/adventure', {
         title: 'Adventure',
+        pageStylesheet: '/css/profile.css',
+        slammers: slammerData.slammers,
         features: container.config.features,
       });
     },
