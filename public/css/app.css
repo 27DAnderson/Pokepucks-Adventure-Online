@@ -23,6 +23,7 @@ body {
   background-color: var(--paper);
   background-image: radial-gradient(rgb(211 189 155 / 25%) 1px, transparent 1px);
   background-size: 20px 20px;
+  user-select: none;
 }
 body:has(.adventure-home) {
   display: flex;
