@@ -41,7 +41,7 @@
     gap: clamp(0px, 1.5vw, 20px);
     padding-inline: clamp(0px, 1.5vw, 20px);
 }
-.slammers, .badges {
+.slammers:not(.bottom-panel.slammers), .badges {
     height: 100%;
     flex: 1 1 0;
     width: auto;

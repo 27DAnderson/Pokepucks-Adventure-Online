@@ -170,11 +170,51 @@ body:has(.adventure-home) .page {
   border-top: 2px solid #000000;
 }
 .slammer-slot {
-  width: auto;
-  padding: 10px;
+  height: 100%;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: linear-gradient(
+    180deg,
+    transparent 5%,
+    color-mix(in srgb, var(--slammer-color, var(--red)) 55%, #000) 100%
+  );
+  position: relative;
+  overflow: hidden;
 }
 .slammer-slot .slammer-name {
   overflow-wrap: normal;
+  background-color: var(--red);
+  color: white;
+  padding: 7px;
+  border: 3px solid white;
+  border-radius: 12px;
+  min-width: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+  position: absolute;
+  bottom: 0;
+  z-index: 20;
+}
+.slammer-slot .image-cont {
+  width: 100%;
+  max-width: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  aspect-ratio: 1 / 1;
+  position: absolute;
+  bottom: 0;
+}
+.slammer-slot .pokemon-thumbnail {
+  width: 100%;
+  height: 100%;
 }
 .center-box {
   display: flex;
@@ -314,12 +354,12 @@ body.map-lightbox-open::before {
   transform: translate(-50%, -50%);
 }
 .bottom-panel {
-  min-height: 0;
+  min-height: 25%;
   display: flex;
   flex-direction: row;
   overflow-x: auto;
   background-color: #ffffff;
-  padding: 3px;
+  padding: 10px;
   gap: 40px;
   border-top: 2px solid #000000;
 }
@@ -489,19 +529,4 @@ body.map-lightbox-open::before {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
-}
-
-div.pokemon {
-  width: 150px;
-  height: 150px;
-  background-color: #f0f0f0;
-  border: 2px solid #aaa;
-  margin: 10px;
-  display: inline-block;
-}
-
-div.pokemon .name {
-  text-align: center;
-  font-weight: bold;
-  margin-top: 80%;
 }
