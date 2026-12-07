@@ -30,7 +30,7 @@ if (slammerSection) {
           image.src = sprite.svgUrl;
         }
         if (sprite?.color) {
-          image.closest('.slammer-card')?.style.setProperty('--slammer-color', sprite.color);
+          image.closest('.slammer-card, .slammer-slot')?.style.setProperty('--slammer-color', sprite.color);
         }
       });
       slammerSection.querySelectorAll('.pokemon-types[data-pokemon-name]').forEach((container) => {

@@ -14,21 +14,14 @@
     </div>
     <div id="side-panel" class="side-panel">Side Panel</div>
   </div>
-  <div id="bottom-panel" class="bottom-panel" data-sprite-api="<%= features.api ? 'true' : 'false' %>">
+  <div id="bottom-panel" class="bottom-panel slammers" data-sprite-api="<%= features.api ? 'true' : 'false' %>">
     <% slammers.forEach((slammer) => { %>
       <div class="slammer-slot<%= slammer.unlocked ? '' : ' slammer-card--locked' %>">
-        <div class="slammer-info">
-          <div class="slammer-name"><%= slammer.unlocked ? slammer.name.toUpperCase() : '???' %></div>
-          <% if (slammer.unlocked) { %>
-            <div class="pokemon-types" data-pokemon-name="<%= slammer.name.toLowerCase() %>" aria-label="Pokémon types"></div>
-          <% } %>
-        </div>
-        <div class="image-cont">
-          <img data-pokemon-name="<%= slammer.name.toLowerCase() %>" data-unlocked="<%= slammer.unlocked %>" class="pokemon-thumbnail<%= slammer.unlocked ? '' : ' pokemon-thumbnail--locked' %>" alt="<%= slammer.name %>" loading="lazy" decoding="async">
-          <% if (slammer.unlocked) { %>
-            <div class="weight"><%= slammer.weight === "heavy" ? "•••" : slammer.weight === "light" ? "•" : "••" %></div>
-          <% } %>
-        </div>
+        <div class="slammer-name"><%= slammer.unlocked ? slammer.name.toUpperCase() : '???' %></div>
+          <div class="image-cont <%= slammer.name %>">
+            <img data-pokemon-name="<%= slammer.name.toLowerCase() %>" data-unlocked="<%= slammer.unlocked %>" class="pokemon-thumbnail<%= slammer.unlocked ? '' : ' pokemon-thumbnail--locked' %>" alt="<%= slammer.name %>" loading="lazy" decoding="async">
+          </div>
+        <div class="weight"><%= slammer.weight === "heavy" ? "•••" : slammer.weight === "light" ? "•" : "••" %></div>
       </div>
     <% }) %>
   </div>
