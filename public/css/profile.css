@@ -51,9 +51,9 @@
     flex-direction: column;
     gap: 10px;
 }
-.slammer-vb, .badge-grid {
-    width: 100%;
+.slammer-vb, .right-cont {
     height: 100%;
+    width: 100%;
 }
 .slammer-vb {
     display: grid;
@@ -241,20 +241,27 @@
     pointer-events: none;
     transform: translate(-50%, -50%);
 }
+.right-cont {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.item-grid {
+    flex: 1;
+}
 .badge-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
-    justify-items: center;
-    gap: 8px;
-    overflow: auto;
-    border-radius: 8px;
-    padding: 4px;
+    gap: 20px;
+    background-color: var(--red);
+    border-radius: 10px;
+    padding: 10px;
 }
 .badge-image img {
     display: block;
-    width: 150px;
-    height: 150px;
+    width: 50px;
+    height: 50px;
     object-fit: contain;
 }
