@@ -1,0 +1,59 @@
+{
+    "items": [
+        { 
+            "name": "Potion",
+            "unlockable": true,
+            "price": 100
+        },
+        { 
+            "name": "Switch",
+            "unlockable": true,
+            "price": 100
+        },
+        { 
+            "name": "Berry",
+            "unlockable": true,
+            "price": 100
+        },
+        { 
+            "name": "Focus Energy",
+            "unlockable": true,
+            "price": 100
+        },
+        { 
+            "name": "Energy",
+            "unlockable": true,
+            "price": 100
+        },
+        { 
+            "name": "Full Heal",
+            "unlockable": true,
+            "price": 100
+        },
+        { 
+            "name": "Focus Sash",
+            "unlockable": true,
+            "price": 100
+        },
+        { 
+            "name": "PokéFlute",
+            "unlockable": true,
+            "price": 100
+        },
+        { 
+            "name": "Sandbag",
+            "unlockable": true,
+            "price": 100
+        },
+        { 
+            "name": "Power Stone",
+            "unlockable": true,
+            "price": 100
+        },
+        {
+            "name": "Silph Scope",
+            "unlockable": true,
+            "price": 100
+        }
+    ]
+}
