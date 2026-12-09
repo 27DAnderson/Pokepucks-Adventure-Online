@@ -33,7 +33,7 @@
           <div class="image-cont <%= slammer.name %>">
             <img data-pokemon-name="<%= slammer.name.toLowerCase() %>" data-unlocked="<%= slammer.unlocked %>" class="pokemon-thumbnail<%= slammer.unlocked ? '' : ' pokemon-thumbnail--locked' %>" alt="<%= slammer.name %>" loading="lazy" decoding="async">
           </div>
-        <div class="weight"><%= slammer.weight === "heavy" ? "•••" : slammer.weight === "light" ? "•" : "••" %></div>
+        <div class="weight" aria-label="Poké Ball strength <%= slammer.strength %>"><%= '•'.repeat(slammer.strength) %></div>
       </div>
     <% }) %>
   </div>
