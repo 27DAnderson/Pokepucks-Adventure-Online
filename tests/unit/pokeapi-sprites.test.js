@@ -97,4 +97,45 @@ describe('PokeAPI slammer sprites', () => {
       },
     ]);
   });
+
+  it('falls back to official artwork when Dream World artwork is unavailable', async () => {
+    const fetchImpl = vi.fn(async (url) => {
+      if (url.startsWith('https://pokeapi.co/')) {
+        return {
+          ok: true,
+          async json() {
+            return {
+              sprites: {
+                other: {
+                  'official-artwork': {
+                    front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png',
+                  },
+                },
+              },
+              types: [{ type: { name: 'electric' } }],
+            };
+          },
+        };
+      }
+      return {
+        ok: true,
+        async text() {
+          return '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#ffe066"/></svg>';
+        },
+      };
+    });
+    const sprites = createPokeApiSprites({
+      fetchImpl,
+      slammerList: [{ name: 'pikachu' }],
+    });
+
+    await expect(sprites.getAll()).resolves.toEqual([
+      {
+        name: 'pikachu',
+        svgUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png',
+        color: '#ffe066',
+        types: [{ name: 'electric', iconUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/13.png' }],
+      },
+    ]);
+  });
 });
