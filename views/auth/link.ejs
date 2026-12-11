@@ -30,7 +30,7 @@
           <option value="playtime">Play Time</option>
           <option value="percentage">Win Percentage</option>
           <option value="name">Name</option>
-          <option value="weight">Weight</option>
+          <option value="strength">Poké Ball Strength</option>
           <option value="type">Type</option>
         </select>
       </div>
@@ -51,7 +51,7 @@
           <div class="image-cont">
             <img data-pokemon-name="<%= slammer.name.toLowerCase() %>" data-unlocked="<%= slammer.unlocked %>" class="pokemon-thumbnail<%= slammer.unlocked ? '' : ' pokemon-thumbnail--locked' %>" alt="<%= slammer.name %>" loading="lazy" decoding="async">
             <% if (slammer.unlocked) { %>
-              <div class="weight"><%= slammer.weight === "heavy" ? "•••" : slammer.weight === "light" ? "•" : "••" %></div>
+              <div class="weight" aria-label="Poké Ball strength <%= slammer.strength %>"><%= '•'.repeat(slammer.strength) %></div>
             <% } %>
           </div>
         </article>

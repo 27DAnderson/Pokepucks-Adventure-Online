@@ -17,7 +17,7 @@ export function createAccountController(container) {
           pageStylesheet: '/css/profile.css',
           titles,
           banners,
-          slammers: slammerData.slammers,
+          slammers: [...slammerData.slammers].sort((a, b) => Number(b.unlocked) - Number(a.unlocked)),
           badges: badgeData,
           identities,
           features: config.features,

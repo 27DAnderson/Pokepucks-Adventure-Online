@@ -20,7 +20,7 @@ export function createWebController(container) {
       res.render('pages/adventure', {
         title: 'Adventure',
         pageStylesheet: '/css/profile.css',
-        slammers: slammerData.slammers,
+        slammers: [...slammerData.slammers].sort((a, b) => Number(b.unlocked) - Number(a.unlocked)),
         features: container.config.features,
       });
     },
