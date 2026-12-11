@@ -3,57 +3,142 @@
         { 
             "name": "Potion",
             "unlockable": true,
-            "price": 100
+            "price": 100,
+            "source": "/img/item_Potion.png",
+            "description": "A medicine that restores a Pokémon\\'s HP."
         },
         { 
             "name": "Switch",
             "unlockable": true,
-            "price": 100
+            "price": 200,
+            "source": "/img/item_Switch.png",
+            "description": "A device that allows the player to switch between different Pokémon in their party."
         },
         { 
             "name": "Berry",
             "unlockable": true,
-            "price": 100
-        },
-        { 
-            "name": "Focus Energy",
-            "unlockable": true,
-            "price": 100
+            "price": 50,
+            "source": "/img/item_Berry.png",
+            "description": "A small, round fruit that can be used to heal Pokémon."
         },
         { 
             "name": "Energy",
             "unlockable": true,
-            "price": 100
+            "price": 100,
+            "source": "",
+            "description": ""
         },
         { 
             "name": "Full Heal",
             "unlockable": true,
-            "price": 100
+            "price": 100,
+            "source": "/img/item_FullHeal.png",
+            "description": "A medicine that cures a Pokémon of all status conditions."
         },
         { 
             "name": "Focus Sash",
             "unlockable": true,
-            "price": 100
+            "price": 300,
+            "source": "/img/item_FocusSash.png",
+            "description": "A sash that allows a Pokémon to survive a hit that would otherwise knock it out."
         },
         { 
             "name": "PokéFlute",
             "unlockable": true,
-            "price": 100
+            "price": 250,
+            "source": "/img/item_PokeFlute.png",
+            "description": "A flute that can wake up sleeping Pokémon."
         },
         { 
             "name": "Sandbag",
             "unlockable": true,
-            "price": 100
+            "price": 100,
+            "source": "",
+            "description": ""
         },
         { 
             "name": "Power Stone",
             "unlockable": true,
-            "price": 100
+            "price": 100,
+            "source": "",
+            "description": ""
         },
         {
             "name": "Silph Scope",
             "unlockable": true,
-            "price": 100
+            "price": 400,
+            "source": "/img/item_SilphScope.png",
+            "description": "A device that allows the player to see and identify ghost-type Pokémon."
+        },
+        {
+            "name": "Moon Stone",
+            "unlockable": true,
+            "price": 200,
+            "source": "/img/item_MoonStone.png",
+            "description": "A stone that can evolve certain Pokémon."
+        },
+        {
+            "name": "Fire Stone",
+            "unlockable": true,
+            "price": 200,
+            "source": "/img/item_FireStone.png",
+            "description": "A stone that can evolve certain Pokémon."
+        },
+        {
+            "name": "Water Stone",
+            "unlockable": true,
+            "price": 200,
+            "source": "/img/item_WaterStone.png",
+            "description": "A stone that can evolve certain Pokémon."
+        },
+        {
+            "name": "Thunder Stone",
+            "unlockable": true,
+            "price": 200,
+            "source": "/img/item_ThunderStone.png",
+            "description": "A stone that can evolve certain Pokémon."
+        },
+        {
+            "name": "Old Amber",
+            "unlockable": true,
+            "price": 500,
+            "source": "/img/item_OldAmber.png",
+            "description": "A rare fossil that can be revived into a Pokémon."
+        },
+        {
+            "name": "Fishing Rod",
+            "unlockable": true,
+            "price": 150,
+            "source": "/img/item_FishingRod.png",
+            "description": "A rod used to catch water-type Pokémon."
+        },
+        {
+            "name": "HM01 Cut",
+            "unlockable": true,
+            "price": 250,
+            "source": "/img/item_HM01Cut.png",
+            "description": "A HM that allows Pokémon to cut down small trees."
+        },
+        {
+            "name": "HM02 Fly",
+            "unlockable": true,
+            "price": 300,
+            "source": "/img/item_HM02Fly.png",
+            "description": "A HM that allows Pokémon to fly to previously visited locations."
+        },
+        {
+            "name": "HM03 Surf",
+            "unlockable": true,
+            "price": 350,
+            "source": "/img/item_HM03Surf.png",
+            "description": "A HM that allows Pokémon to surf across bodies of water."
+        },
+        {
+            "name": "HM04 Dig",
+            "unlockable": true,
+            "price": 400,
+            "source": "/img/item_HM04Dig.png",
+            "description": "A HM that allows Pokémon to dig through the ground."
         }
     ]
 }
