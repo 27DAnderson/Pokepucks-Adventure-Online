@@ -1,45 +1,48 @@
 <h1 class="teacher-panel-stuff" id="teacher-panel-header">Teacher Panel</h1>
+<link rel="stylesheet" href="/css/teacher.css">
 <div class="teacher-panel-stuff" id="teacher-panel-map">
   <img src="img/early-map-concept.png" id="map-img" class="map-img">
 </div>
 <div class="teacher-panel-stuff" id="teacher-panel-list">
-  <h2>Players</h2>
   <% if (players.length===0){ %>
     <p>No players found</p>
     <% } else { %>
-      <ul class="player-list">
+      <div class="player-list">
         <% players.forEach((player)=> { %>
-          <li class="player-row">
-            <details class="player-details">
-              <summary class="player-name">
+          <div class="player-row">
+            <div class="player-details">
+              <h2 class="player-name">
                 <%= player.display_name %>
-              </summary>
-
+              </h2>
               <div class="player-controls">
-                <button type="button" aria-expanded="false" class="add-slammer-toggle">Add Slammer</button>
-
-                <div class="slammer-menu" hidden>
+                <button type="button" aria-expanded="false" aria-controls="slammer-menu-<%= player.id %>" class="add-slammer-toggle btn">Add Slammer</button>
+                <div id="slammer-menu-<%= player.id %>" class="slammer-menu slammers" data-sprite-api="<%= features.api ? 'true' : 'false' %>" hidden>
                   <% slammers.forEach((slammer)=> { %>
                     <form method="post" action="/teacher/<%= player.id %>/slammers">
                       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                      <button type="submit" name="slammerName" value="<%= slammer.name %>">
-                        <%= slammer.name %>
+                      <button type="submit" name="slammerName" value="<%= slammer.name %>" class="slammer-slot teacher-slammer-slot">
+                        <span class="slammer-name"><%= slammer.name.toUpperCase() %></span>
+                        <span class="image-cont">
+                          <img data-pokemon-name="<%= slammer.name.toLowerCase() %>" class="pokemon-thumbnail"
+                            alt="<%= slammer.name %>" loading="lazy" decoding="async">
+                        </span>
+                        <span class="weight"><%= slammer.weight === 'heavy' ? '•••' : slammer.weight === 'light' ? '•' : '••' %></span>
                       </button>
                     </form>
                     <% }); %>
                 </div>
-
-                <button type="button">Add Win</button>
-                <button type="button">Add Loss</button>
-                <button type="button">Add Credits</button>
+                <button type="button" class="btn">Add Win</button>
+                <button type="button" class="btn">Add Loss</button>
+                <button type="button" class="btn">Add Credits</button>
               </div>
-            </details>
-          </li>
+            </div>
+          </div>
           <% }); %>
-      </ul>
+        </div>
       <% } %>
 </div>
 <script src="/js/teacher.js" defer></script>
+<script src="/js/profile.js" defer></script>
 <% if (socketEnabled) { %>
   <script nonce="<%= cspNonce %>" src="/socket.io/socket.io.js"></script>
   <script nonce="<%= cspNonce %>" src="/js/teacher-socket.js"></script>
