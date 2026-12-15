@@ -1,9 +1,11 @@
 /**
  * Formbar identity provider.
  *
- * Current Formbar production (formbar.yorktechapps.com) is the monolith login
- * page: GET /oauth?redirectURL=… then GET callback?token=<jwt>. That is
- * FORMBAR_OAUTH_MODE=legacy_redirect.
+ * Formbeta (Formbar RC) splits a login client (FORMBAR_CLIENT_URL, e.g.
+ * formbeta.yorktechapps.com) from the API (FORMBAR_API_URL, e.g.
+ * formbarapi.yorktechapps.com). Login is GET {client}/oauth?redirectURL=… then
+ * GET callback?token=<jwt> (RS256, verified against {api}/api/v1/certs and
+ * {api}/api/v1/user/me). That is FORMBAR_OAUTH_MODE=legacy_redirect.
  *
  * Formbar DEV + Formbar.ts-client use authorization-code: send the browser to
  * the frontend consent page /oauth/authorize (not the API). The API routes
@@ -31,7 +33,8 @@ export function createFormbarOAuth({ config, logger, fetchImpl = fetch }) {
       if (config.features.formbarOauthMode === 'legacy_redirect') {
         const callback = new URL(config.formbar.redirectUri);
         callback.searchParams.set('state', state);
-        const url = new URL(`${apiBase}/oauth`);
+        // Formbeta: the login page lives on the client host, not the API host.
+        const url = new URL(`${frontendBase}/oauth`);
         url.searchParams.set('redirectURL', callback.toString());
         return url.toString();
       }
@@ -55,7 +58,8 @@ export function createFormbarOAuth({ config, logger, fetchImpl = fetch }) {
       this.assertState(expectedState, state);
       if (config.features.formbarOauthMode === 'legacy_redirect') {
         const accessToken = await verifyLegacyAccessToken(token, { apiBase, fetchImpl, logger });
-        return this.parseIdentity({ access_token: accessToken });
+        const identity = this.parseIdentity({ access_token: accessToken });
+        return enrichFromUserMe(identity, accessToken, { apiBase, fetchImpl, logger });
       }
       const tokens = await this.exchangeCode(code);
       return this.parseIdentity(tokens);
@@ -134,7 +138,7 @@ async function verifyLegacyAccessToken(token, { apiBase, fetchImpl, logger }) {
 
   let pem;
   try {
-    const response = await fetchImpl(`${apiBase}/certs`, {
+    const response = await fetchImpl(`${apiBase}/api/v1/certs`, {
       headers: { accept: 'application/json' },
       signal: AbortSignal.timeout(10_000),
     });
@@ -158,6 +162,48 @@ async function verifyLegacyAccessToken(token, { apiBase, fetchImpl, logger }) {
   }
 
   return token;
+}
+
+/**
+ * Formbar's recommended check: GET /api/v1/user/me with the bearer token.
+ * Response is { success, data }. A 401 means the token is not valid; other
+ * failures fall back to the signature-verified JWT claims.
+ */
+async function enrichFromUserMe(identity, accessToken, { apiBase, fetchImpl, logger }) {
+  let response;
+  try {
+    response = await fetchImpl(`${apiBase}/api/v1/user/me`, {
+      headers: { accept: 'application/json', authorization: `Bearer ${accessToken}` },
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch (error) {
+    logger.warn({ err: error }, 'formbar user/me request failed; using token claims');
+    return identity;
+  }
+  if (response.status === 401 || response.status === 403) {
+    throw new AuthenticationError('Formbar authentication failed');
+  }
+  if (!response.ok) {
+    logger.warn({ status: response.status }, 'formbar user/me rejected; using token claims');
+    return identity;
+  }
+  let body;
+  try {
+    body = await response.json();
+  } catch {
+    return identity;
+  }
+  const me = body?.data || body;
+  if (!me || typeof me !== 'object') {
+    return identity;
+  }
+  const id = me.id ?? me.userId;
+  return {
+    ...identity,
+    subject: id !== undefined && id !== null ? String(id) : identity.subject,
+    email: me.email || identity.email,
+    displayName: me.displayName || me.username || me.name || identity.displayName,
+  };
 }
 
 function verifyJwtRs256(token, publicKeyPem) {

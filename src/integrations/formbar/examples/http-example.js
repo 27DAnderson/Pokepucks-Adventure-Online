@@ -7,7 +7,7 @@ export function createFormbarHttpExample({ httpClient, logger }) {
     async ping() {
       logger.info('formbar http example ping');
       try {
-        const result = await httpClient.get('/api/v1/me');
+        const result = await httpClient.get('/api/v1/user/me');
         return { ok: true, hasData: Boolean(result) };
       } catch {
         return { ok: false, hasData: false };
