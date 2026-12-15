@@ -36,6 +36,7 @@ export function createWebController(container) {
       res.render('pages/teacher', {
         title: 'Teacher',
         socketEnabled: container.config.features.socketIo,
+        features: container.config.features,
         players,
         slammers: slammerData.slammers,
       });
