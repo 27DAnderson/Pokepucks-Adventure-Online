@@ -86,10 +86,11 @@ export function validateFeatureDependencies(config) {
   }
 
   if (features.formbarAuth) {
-    if (!formbar.baseUrl || !formbar.clientId || !formbar.clientSecret || !formbar.redirectUri) {
-      errors.push(
-        'FORMBAR_AUTH_ENABLED requires FORMBAR_BASE_URL, FORMBAR_CLIENT_ID, FORMBAR_CLIENT_SECRET, and FORMBAR_REDIRECT_URI.',
-      );
+    if (!formbar.baseUrl || !formbar.redirectUri) {
+      errors.push('FORMBAR_AUTH_ENABLED requires FORMBAR_API_URL and FORMBAR_REDIRECT_URI.');
+    }
+    if (features.formbarOauthMode === 'authorization_code' && (!formbar.clientId || !formbar.clientSecret)) {
+      errors.push('authorization_code mode requires FORMBAR_CLIENT_ID and FORMBAR_CLIENT_SECRET.');
     }
   }
 

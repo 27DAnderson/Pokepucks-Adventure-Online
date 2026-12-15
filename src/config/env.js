@@ -53,7 +53,7 @@ const rawSchema = z.object({
   BACKGROUND_JOBS_ENABLED: bool(false),
   LOAD_TEST_FEATURES_ENABLED: bool(false),
   LOCAL_AUTH_EMAIL_FLOW: z.enum(['required', 'disabled']).default('disabled'),
-  FORMBAR_OAUTH_MODE: z.enum(['authorization_code', 'legacy_redirect']).default('authorization_code'),
+  FORMBAR_OAUTH_MODE: z.enum(['authorization_code', 'legacy_redirect']).default('legacy_redirect'),
 
   SESSION_SECRET: z.string().min(32, 'SESSION_SECRET must be at least 32 characters'),
   SESSION_COOKIE_NAME: z.string().min(1).default('fbapp.sid'),
@@ -80,6 +80,8 @@ const rawSchema = z.object({
   REDIS_REQUIRED_TIMEOUT_MS: int(5000),
 
   FORMBAR_BASE_URL: z.string().optional().default(''),
+  FORMBAR_API_URL: z.string().optional().default(''),
+  FORMBAR_CLIENT_URL: z.string().optional().default(''),
   FORMBAR_CLIENT_ID: z.string().optional().default(''),
   FORMBAR_CLIENT_SECRET: z.string().optional().default(''),
   FORMBAR_REDIRECT_URI: z.string().optional().default(''),
@@ -247,8 +249,10 @@ export function parseConfig(source) {
       requiredTimeoutMs: raw.REDIS_REQUIRED_TIMEOUT_MS,
     },
     formbar: {
-      baseUrl: (raw.FORMBAR_BASE_URL || '').replace(/\/+$/, ''),
-      frontendUrl: (raw.FORMBAR_FRONTEND_URL || '').replace(/\/+$/, ''),
+      // Formbeta splits the login client from the API. FORMBAR_API_URL / FORMBAR_CLIENT_URL
+      // are preferred; FORMBAR_BASE_URL / FORMBAR_FRONTEND_URL remain as legacy aliases.
+      baseUrl: (raw.FORMBAR_API_URL || raw.FORMBAR_BASE_URL || '').replace(/\/+$/, ''),
+      frontendUrl: (raw.FORMBAR_CLIENT_URL || raw.FORMBAR_FRONTEND_URL || '').replace(/\/+$/, ''),
       clientId: raw.FORMBAR_CLIENT_ID,
       clientSecret: raw.FORMBAR_CLIENT_SECRET,
       redirectUri: raw.FORMBAR_REDIRECT_URI,
