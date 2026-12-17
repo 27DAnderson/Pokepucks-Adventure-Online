@@ -354,15 +354,122 @@ body:has(.adventure-home) .page {
 }
 
 .side-panel {
-  flex: 0 0 clamp(260px, 26vw, 360px);
-  min-width: 0;
-  min-height: 0;
+  position: fixed;
+  z-index: 90;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 520px);
+  max-height: 85vh;
+  transform: translate(-50%, -50%);
   overflow: auto;
   padding: 0.85rem;
   border: 2px solid var(--line);
   border-radius: 14px;
   background-color: var(--card);
   box-shadow: var(--shadow);
+}
+
+.side-panel[hidden] {
+  display: none;
+}
+
+.town-toggle {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: 2rem;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  color: #fff;
+  background: var(--red);
+  box-shadow: 0 3px 0 var(--red-dark);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: transform 150ms ease;
+}
+
+.town-toggle:hover {
+  transform: translateY(calc(-50% - 2px));
+}
+
+/* Keep the town button above the dimmed backdrop so it stays bright and clickable. */
+body.town-open .town-toggle {
+  z-index: 91;
+}
+
+body.town-open::before {
+  position: fixed;
+  z-index: 89;
+  inset: 0;
+  background: rgb(20 21 31 / 78%);
+  content: '';
+  backdrop-filter: blur(3px);
+}
+
+/* Desktop: the town panel pops out of the home button like a speech bubble.
+   Mobile (<= 768px) keeps the centered modal above. */
+@media (min-width: 769px) {
+  body.town-open::before {
+    background: rgb(20 21 31 / 25%);
+    backdrop-filter: none;
+  }
+
+  .side-panel {
+    --tail-y: 50%;
+    top: var(--bubble-top, 50%);
+    right: var(--bubble-right, 5rem);
+    left: auto;
+    width: min(calc(100vw - 8rem), 640px);
+    max-height: none;
+    transform: none;
+    transform-origin: right var(--tail-y);
+    overflow: visible;
+    padding: 1.1rem;
+    border-radius: 28px;
+    animation: bubble-pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .side-panel::after {
+    position: absolute;
+    top: var(--tail-y);
+    right: -12px;
+    width: 22px;
+    height: 22px;
+    border: solid var(--line);
+    border-width: 2px 2px 0 0;
+    background-color: var(--card);
+    content: '';
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .side-panel .side-panel-default,
+  .side-panel .poke-mart-content {
+    max-height: calc(100vh - 8rem);
+    overflow: auto;
+  }
+}
+
+@keyframes bubble-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
+  .side-panel {
+    animation: none;
+  }
 }
 
 .side-panel h2 {
@@ -497,19 +604,196 @@ body:has(.adventure-home) .page {
 }
 
 #cart-contents {
-  background-color: #fffefa;
   position: fixed;
-  padding: 0.5rem;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  border: 2px solid #e9dfcf;
-  border-radius: 8px;
-  height: 450px;
-  width: 250px;
-  justify-self: center;
-  align-items: center;
   z-index: 101;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 92vw);
+  max-height: min(600px, 88vh);
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 18px 50px rgb(41 43 60 / 30%);
+  color: var(--ink);
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid var(--line);
+  background: linear-gradient(180deg, #fff6d6, #fffefa);
+}
+
+.cart-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.cart-count {
+  min-width: 1.5rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.cart-close,
+.cart-remove {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cart-close:hover,
+.cart-remove:hover {
+  background: rgb(229 80 79 / 12%);
+  color: var(--red);
+}
+
+.cart-items {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.cart-item:last-child {
+  border-bottom: 0;
+}
+
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cart-item-name {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-item-unit {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.cart-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.cart-qty-btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cart-qty-btn:hover {
+  background: var(--yellow);
+}
+
+.cart-qty-num {
+  min-width: 1.6rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+.cart-item-line {
+  min-width: 3rem;
+  text-align: right;
+  font-weight: 900;
+}
+
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 2rem 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cart-empty p {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.cart-empty-icon {
+  font-size: 2.2rem;
+}
+
+.cart-footer {
+  padding: 0.85rem 1rem 1rem;
+  border-top: 2px solid var(--line);
+  background: #fbf6ea;
+}
+
+.cart-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 0.75rem;
+  font-weight: 800;
+}
+
+.cart-total strong {
+  font-size: 1.4rem;
+}
+
+.cart-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.cart-actions .poke-mart-button {
+  flex: 1;
+}
+
+.cart-actions .poke-mart-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .poke-mart-quantity {
@@ -533,10 +817,10 @@ body:has(.adventure-home) .page {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  margin: 0 -0.75rem;
+  border: solid var(--line);
+  border-width: 2px 0;
   background: var(--card);
-  box-shadow: var(--shadow);
 }
 
 .map-toolbar {

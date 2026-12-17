@@ -2,12 +2,10 @@
   <div id="center-box" class="center-box">
     <div class="map-column" role="dialog" aria-modal="false" aria-label="Expanded adventure map">
       <div class="map-toolbar">
-        <button id="map-zoom" class="map-zoom" type="button" aria-pressed="false" aria-controls="map"
-          aria-haspopup="dialog">
-          <span class="map-zoom-icon" aria-hidden="true">+</span>
-          <span class="map-zoom-label">Zoom in</span>
-        </button>
       </div>
+      <button id="town-toggle" class="town-toggle" type="button" aria-controls="side-panel" aria-expanded="false" aria-label="Open town menu" title="Town">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+      </button>
       <div id="map" class="map">
         <div class="map-stage">
           <img src="/img/early-map-concept.png" id="map-img" class="map-img" alt="Adventure region map">
@@ -16,7 +14,7 @@
         </div>
       </div>
     </div>
-    <div id="side-panel" class="side-panel">
+    <div id="side-panel" class="side-panel" role="dialog" aria-modal="true" aria-label="Town" hidden>
       <div class="side-panel-default">
         <h2 class="side-panel-title">Town</h2>
         <p class="side-panel-hint">Visit the shop to stock up before you set out.</p>
