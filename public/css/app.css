@@ -595,7 +595,16 @@ body:has(.adventure-home) .page {
   width: 100%;
   min-height: 0;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: #000;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+
+.map-stage {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 1448 / 1086));
+  aspect-ratio: 1448 / 1086;
 }
 
 .map-column.map-zoomed {
