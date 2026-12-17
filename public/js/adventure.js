@@ -146,7 +146,10 @@ let shoppingCart = {};
     function setMartOpen(open) {
         let confirmed = true;
 
-        if (Object.keys(shoppingCart).length > 0 && !open) {
+        let confirmCart = true;
+        try { confirmCart = JSON.parse(localStorage.getItem('pp-settings') || '{}').confirmCart !== false; } catch (e) {}
+
+        if (confirmCart && Object.keys(shoppingCart).length > 0 && !open) {
             confirmed = confirm('Are you sure you want to close the item listing? Your cart will be cleared.');
         };
 
@@ -170,6 +173,10 @@ let shoppingCart = {};
     pokeMartButton.addEventListener('click', function () {
         setMartOpen(true);
     });
+
+    if (location.hash === '#shop') {
+        setMartOpen(true);
+    }
 
     closeButton.addEventListener('click', function () {
         setMartOpen(false);
