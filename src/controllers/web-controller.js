@@ -27,6 +27,9 @@ export function createWebController(container) {
         features: container.config.features,
       });
     },
+    settings(req, res) {
+      res.render('pages/settings', { title: 'Settings' });
+    },
     example(req, res) {
       res.render('pages/example', {
         title: 'Example',
@@ -38,6 +41,7 @@ export function createWebController(container) {
       res.render('pages/teacher', {
         title: 'Teacher',
         socketEnabled: container.config.features.socketIo,
+        features: container.config.features,
         players,
         slammers: slammerData.slammers,
       });

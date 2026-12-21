@@ -1,0 +1,83 @@
+.player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+.player-row {
+    background-color: var(--red);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+.player-row .btn {
+    background-color: transparent;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.player-name {
+    margin-top: 0;
+    padding: 30px;
+    background-color: gray;
+    border-radius: 10px;
+}
+.player-row .btn:hover,
+.player-row .add-slammer-toggle[aria-expanded="true"] {
+    background-color: white;
+    color: var(--red);
+}
+.player-controls .slammer-menu[hidden] {
+    display: none;
+}
+.player-controls .slammer-menu:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+.slammer-menu form {
+    min-width: 0;
+}
+.teacher-slammer-slot {
+    width: 100%;
+    height: 160px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    transition: filter 120ms ease, transform 120ms ease;
+}
+.teacher-slammer-slot:hover,
+.teacher-slammer-slot:focus-visible {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+.teacher-slammer-slot .slammer-name {
+    min-width: 0;
+    padding: 7px 4px;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+.teacher-slammer-slot .image-cont {
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 1 / 1;
+}
+.teacher-slammer-slot .pokemon-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.teacher-slammer-slot .weight {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
+}
